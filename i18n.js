@@ -248,7 +248,7 @@
         p5: '<strong>Ubicación de actividad:</strong> Málaga, España',
         p6: '<strong>Correo electrónico:</strong> <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>',
         p7: '<strong>Teléfono:</strong> <a href="tel:+34613112148">+34 613 112 148</a>',
-        p8: 'La web no incorpora actualmente un formulario de contacto propio. Las personas interesadas pueden contactar mediante teléfono, correo electrónico o enlaces a WhatsApp.',
+        p8: 'La web no incorpora un formulario de contacto propio. El asistente prepara una estimación en el navegador. Si se aceptan las herramientas de analítica, estas pueden registrar la categoría de trabajo elegida y la sección utilizada; no reciben los metros, la localidad ni el estado de la superficie. Al abrir WhatsApp se comparte con ese servicio el borrador preparado, que solo se envía como mensaje si la persona lo confirma.',
         p9: 'Cuando una persona nos contacta voluntariamente, podemos tratar los datos que facilite, como nombre, teléfono, correo electrónico y la información necesaria para atender su consulta o preparar un presupuesto.',
         p10: 'Los datos se utilizan para atender consultas, valorar solicitudes de presupuesto, comunicarnos con potenciales clientes y, cuando corresponda, gestionar la relación comercial y la prestación de los servicios contratados.',
         p11: 'La base jurídica dependerá del contexto del contacto: el consentimiento cuando la persona solicita voluntariamente información o contacto, la aplicación de medidas precontractuales cuando sea necesario preparar un presupuesto o responder a una solicitud, y el cumplimiento de obligaciones legales cuando corresponda.',
@@ -258,8 +258,8 @@
         p15: 'La persona interesada puede solicitar acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, cuando proceda, y puede retirar un consentimiento previamente prestado.',
         p16: 'Para ejercer estos derechos puede escribir a <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>, indicando el derecho que desea ejercer y aportando la información necesaria para identificar la solicitud.',
         p17: 'También puede presentar una reclamación ante la Agencia Española de Protección de Datos si considera que el tratamiento no se ajusta a la normativa aplicable.',
-        p18: 'Si la persona usuaria acepta el aviso de preferencias, la web activa Google Analytics 4, el píxel de medición publicitaria de OpenAI y Vercel Web Analytics para medir visitas e interacciones con los medios de contacto.',
-        p19: 'Un clic en WhatsApp no confirma que se haya enviado un mensaje; un clic en teléfono no confirma que se haya realizado o contestado una llamada; y un clic en correo no confirma que se haya enviado un mensaje. La web no incorpora actualmente un formulario propio que permita confirmar automáticamente la recepción de una solicitud de presupuesto.',
+        p18: 'Si la persona usuaria acepta el aviso de preferencias, la web activa Google Analytics 4, el píxel de medición publicitaria de OpenAI y Vercel Web Analytics para medir visitas e interacciones, incluidas las vistas de tarifas y proyectos y el uso del asistente de presupuesto.',
+        p19: 'La analítica puede registrar las vistas de proyectos y tarifas, los pasos del asistente, las categorías de trabajo y los clics en enlaces de contacto, pero no los metros, la localidad ni el estado de la superficie. Un clic en WhatsApp no confirma que se haya enviado un mensaje; un clic en teléfono no confirma que se haya realizado o contestado una llamada; y un clic en correo no confirma que se haya enviado un mensaje. La web no incorpora un formulario propio que permita confirmar automáticamente la recepción de una solicitud de presupuesto.',
         p20: 'La persona usuaria puede rechazar las herramientas de analítica y medición publicitaria desde el aviso de preferencias. Si las acepta, la preferencia se guarda en el navegador; para cambiarla, puede borrar los datos del sitio y cargarlo de nuevo.',
         p21: 'Google, OpenAI y Vercel pueden tratar datos técnicos y de interacción conforme a sus respectivas políticas y condiciones.',
         p22: 'Se aplicarán medidas técnicas y organizativas adecuadas a los datos tratados, atendiendo a la naturaleza del tratamiento y a los riesgos que puedan existir.',
@@ -505,7 +505,7 @@
         p5: '<strong>Business location:</strong> Málaga, Spain',
         p6: '<strong>Email:</strong> <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>',
         p7: '<strong>Phone:</strong> <a href="tel:+34613112148">+34 613 112 148</a>',
-        p8: 'The website does not currently include its own contact form. Interested people can contact us by phone, email or WhatsApp links.',
+        p8: 'The website does not have its own contact-submission form. The estimate guide works in the browser. If analytics is accepted, it may record the selected work category and page section, but not square metres, locality or surface condition. Opening WhatsApp shares the prepared draft with that service; it is sent as a message only if the user confirms it.',
         p9: 'When someone contacts us voluntarily, we may process the information they provide, such as their name, phone number, email address and information needed to answer their enquiry or prepare a quote.',
         p10: 'Data is used to answer enquiries, assess quote requests, communicate with potential customers and, where applicable, manage the commercial relationship and provide contracted services.',
         p11: 'The legal basis depends on the context of the contact: consent when someone voluntarily requests information or contact, pre-contractual measures when needed to prepare a quote or respond to a request, and compliance with legal obligations when applicable.',
@@ -515,8 +515,8 @@
         p15: 'The data subject may request access, rectification, erasure, objection, restriction of processing and portability where applicable, and may withdraw consent previously given.',
         p16: 'To exercise these rights, write to <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>, stating which right you wish to exercise and providing the information needed to identify the request.',
         p17: 'You may also lodge a complaint with the Spanish Data Protection Agency if you consider that the processing does not comply with applicable law.',
-        p18: 'If the user accepts the preferences notice, the website enables Google Analytics 4, the OpenAI advertising measurement pixel and Vercel Web Analytics to measure visits and interactions with contact methods.',
-        p19: 'A click on WhatsApp does not confirm that a message was sent; a click on the phone link does not confirm that a call was made or answered; and a click on the email link does not confirm that an email was sent. The website does not currently include its own form to confirm receipt of a quote request automatically.',
+        p18: 'If the user accepts the preferences notice, the website enables Google Analytics 4, the OpenAI advertising measurement pixel and Vercel Web Analytics to measure visits and interactions, including pricing and project views and use of the estimate guide.',
+        p19: 'Analytics may record project and pricing views, quote-guide steps, work categories and contact-link clicks, but not square metres, locality or surface condition. A click on WhatsApp does not confirm that a message was sent; a click on the phone link does not confirm that a call was made or answered; and a click on the email link does not confirm that an email was sent. The website does not include its own form to confirm receipt of a quote request automatically.',
         p20: 'The user can reject optional analytics and advertising measurement through the preferences notice. If accepted, the choice is stored in the browser; to change it, the user can clear the site data and reload the website.',
         p21: 'Google, OpenAI and Vercel may process technical and interaction data under their respective policies and terms.',
         p22: 'Appropriate technical and organisational measures will be applied to the data processed, taking into account the nature of the processing and the risks involved.',
@@ -1103,12 +1103,12 @@
 
   const setText = (selector, value) => {
     const el = document.querySelector(selector);
-    if (el) el.textContent = value;
+    if (el && !el.hasAttribute('data-copy-en')) el.textContent = value;
   };
 
   const setTextAll = (selector, values) => {
     document.querySelectorAll(selector).forEach((el, index) => {
-      if (values[index] != null) el.textContent = values[index];
+      if (values[index] != null && !el.hasAttribute('data-copy-en')) el.textContent = values[index];
     });
   };
 
@@ -1149,28 +1149,44 @@
 
   const inlineOriginalCopy = new WeakMap();
   const inlineOriginalAlt = new WeakMap();
+  const inlineOriginalAriaLabel = new WeakMap();
+  const inlineOriginalPlaceholder = new WeakMap();
   const applyInlineCopy = (lang) => {
     document.querySelectorAll('[data-copy-en]').forEach((element) => {
-      if (!inlineOriginalCopy.has(element)) inlineOriginalCopy.set(element, element.textContent);
-      element.textContent = lang === 'en' ? element.dataset.copyEn : inlineOriginalCopy.get(element);
+      if (!inlineOriginalCopy.has(element)) {
+        const textNode = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.nodeValue.trim());
+        const value = textNode?.nodeValue || '';
+        const spacing = value.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        inlineOriginalCopy.set(element, { textNode, value, leading: spacing?.[1] || '', trailing: spacing?.[3] || '' });
+      }
+      const original = inlineOriginalCopy.get(element);
+      if (original.textNode) original.textNode.nodeValue = `${original.leading}${lang === 'en' ? element.dataset.copyEn : original.value.trim()}${original.trailing}`;
     });
     document.querySelectorAll('img[data-alt-en]').forEach((element) => {
       if (!inlineOriginalAlt.has(element)) inlineOriginalAlt.set(element, element.alt);
       element.alt = lang === 'en' ? element.dataset.altEn : inlineOriginalAlt.get(element);
     });
+    document.querySelectorAll('[data-aria-label-en]').forEach((element) => {
+      if (!inlineOriginalAriaLabel.has(element)) inlineOriginalAriaLabel.set(element, element.getAttribute('aria-label'));
+      element.setAttribute('aria-label', lang === 'en' ? element.dataset.ariaLabelEn : inlineOriginalAriaLabel.get(element));
+    });
+    document.querySelectorAll('[data-placeholder-en]').forEach((element) => {
+      if (!inlineOriginalPlaceholder.has(element)) inlineOriginalPlaceholder.set(element, element.getAttribute('placeholder'));
+      element.setAttribute('placeholder', lang === 'en' ? element.dataset.placeholderEn : inlineOriginalPlaceholder.get(element));
+    });
   };
 
   const homeOriginalCopy = new WeakMap();
   const setHomeText = (selector, value) => {
-    const element = document.querySelector(selector);
-    if (!element) return;
+  const element = document.querySelector(selector);
+  if (!element || element.hasAttribute('data-copy-en')) return;
     if (!homeOriginalCopy.has(element)) homeOriginalCopy.set(element, element.innerHTML);
     if (document.documentElement.lang === 'en') element.textContent = value;
     else element.innerHTML = homeOriginalCopy.get(element);
   };
   const setHomeTextAll = (selector, values) => {
-    document.querySelectorAll(selector).forEach((element, index) => {
-      if (values[index] == null) return;
+  document.querySelectorAll(selector).forEach((element, index) => {
+  if (values[index] == null || element.hasAttribute('data-copy-en')) return;
       if (!homeOriginalCopy.has(element)) homeOriginalCopy.set(element, element.innerHTML);
       if (document.documentElement.lang === 'en') element.textContent = values[index];
       else element.innerHTML = homeOriginalCopy.get(element);
@@ -1255,7 +1271,7 @@
 
   const updateWhatsAppLinks = (lang) => {
     const text = T[lang].common.quoteWhatsApp;
-    document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
+    document.querySelectorAll('a[href*="wa.me/"]:not([data-quote-message])').forEach((link) => {
       const url = new URL(link.href);
       url.searchParams.set('text', text);
       link.href = url.toString();
@@ -1355,7 +1371,7 @@
       if (!translation) return;
       link.textContent = translation[0];
       const description = card.querySelector('p');
-      if (description) description.textContent = translation[1];
+      if (description && !description.hasAttribute('data-copy-en')) description.textContent = translation[1];
     });
 
     setHomeText('.why .eyebrow', t.whyEyebrow);
@@ -1502,6 +1518,7 @@
     applyNewPage(lang);
     applyInlineCopy(lang);
     updateWhatsAppLinks(lang);
+    document.dispatchEvent(new CustomEvent('aravena:language-changed', { detail: { language: lang } }));
   };
 
   const init = () => {

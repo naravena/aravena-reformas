@@ -53,6 +53,48 @@
     }
   };
 
+  const categoryForCurrentPath = () => {
+    const path = location.pathname.toLowerCase();
+    if (/airless/.test(path)) return 'airless_painting';
+    if (/alisado|gotel/.test(path)) return 'wall_smoothing';
+    if (/reparacion/.test(path)) return 'wall_repairs';
+    if (/pladur/.test(path)) return 'plasterboard';
+    if (/reformas/.test(path)) return 'interior_renovation';
+    if (/techo/.test(path)) return 'ceiling_painting';
+    if (/pintura|pintar/.test(path)) return 'interior_painting';
+    return undefined;
+  };
+
+  const eventLocationFor = (target) => target.dataset.analyticsLocation
+    || (target.closest('header') ? 'header'
+      : target.closest('footer') ? 'footer'
+        : target.closest('nav') ? 'navigation'
+          : target.closest('form') ? 'form'
+            : target.closest('section[id]')?.id || 'page_content');
+
+  const sendWizardEvent = (event) => {
+    if (!(event instanceof CustomEvent) || !event.detail?.name) return;
+    send(event.detail.name, event.detail.params || {});
+  };
+
+  const trackVisibleSections = () => {
+    if (typeof IntersectionObserver !== 'function') return;
+    const sections = document.querySelectorAll('[data-analytics-view]');
+    if (!sections.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const section = entry.target;
+        send(section.dataset.analyticsView, {
+          event_location: section.dataset.analyticsLocation || section.id || undefined,
+          service_category: section.dataset.serviceCategory || categoryForCurrentPath()
+        });
+        observer.unobserve(section);
+      });
+    }, { threshold: 0.15 });
+    sections.forEach((section) => observer.observe(section));
+  };
+
   const loadOpenAIPixel = () => {
     if (window.__aravenaOpenAIPixelLoaded) return;
     window.__aravenaOpenAIPixelLoaded = true;
@@ -129,15 +171,29 @@
       const target = clickedElement ? clickedElement.closest('[data-analytics-event]') : null;
       if (!target) return;
 
-      const eventName = target.dataset.analyticsEvent;
+      const eventName = target.matches('summary')
+        ? (target.parentElement.open ? 'faq_close' : 'faq_open')
+        : target.dataset.analyticsEvent;
+      const selectedService = document.querySelector('#quoteWizard [name="service"]:checked');
+      const link = target instanceof HTMLAnchorElement ? new URL(target.href, location.href) : null;
+      if (link?.hostname === 'wa.me') link.search = '';
+      const serviceCategory = target.dataset.serviceCategory || selectedService?.dataset.analyticsCategory || categoryForCurrentPath();
       const params = {
-        link_url: target.href || undefined,
-        link_text: target.textContent.trim() || undefined
+        link_url: link?.toString(),
+        link_text: target.textContent.trim() || undefined,
+        event_location: eventLocationFor(target),
+        service_category: serviceCategory,
+        content_topic: target.dataset.analyticsTopic || undefined,
+        wizard_stage: target.dataset.wizardStage || undefined
       };
 
       send(eventName, params);
+      const additionalEvents = (target.dataset.analyticsEvents || '').split(/\s+/).filter(Boolean);
+      additionalEvents.forEach((additionalEvent) => send(additionalEvent, params));
       sendOpenAIContactEvent(eventName);
     });
+    document.addEventListener('aravena:analytics', sendWizardEvent);
+    trackVisibleSections();
   };
 
   let currentConsent = null;
@@ -150,8 +206,10 @@
   if (currentConsent === 'rejected') return;
 
   const banner = document.createElement('aside');
-  banner.setAttribute('role', 'dialog');
+  banner.setAttribute('role', 'region');
   banner.setAttribute('aria-label', 'Preferencias de analítica y medición publicitaria');
+  banner.dataset.analyticsConsentBanner = 'true';
+  banner.setAttribute('data-aria-label-en', 'Analytics and advertising measurement preferences');
   banner.style.cssText = [
     'position:fixed','left:14px','right:14px','bottom:14px','z-index:9999',
     'background:#111313','color:#fff','padding:16px','border:1px solid #3a3d3b',
@@ -160,11 +218,11 @@
   ].join(';');
 
   banner.innerHTML =
-    '<strong>Analítica y medición publicitaria</strong>' +
-    '<p style="margin:7px 0 12px;color:#d0cec7">Si aceptas, cargaremos Google Analytics y el píxel de OpenAI para medir visitas y acciones como clics en WhatsApp, teléfono y correo. Puedes rechazar estas herramientas opcionales.</p>' +
+    '<strong data-copy-en="Analytics and advertising measurement">Analítica y medición publicitaria</strong>' +
+    '<p data-copy-en="If you accept, Google Analytics, the OpenAI pixel and Vercel Analytics measure visits and actions such as quote guidance, project browsing and contact clicks. Analytics records the selected work category and interface section, but not the entered area, locality or surface condition. You can reject optional measurement tools." style="margin:7px 0 12px;color:#d0cec7">Si aceptas, Google Analytics, el píxel de OpenAI y Vercel Analytics miden visitas e interacciones como el asistente de presupuesto, la exploración de proyectos y los clics de contacto. La analítica registra la categoría de trabajo y la sección utilizada, no los metros, la localidad ni el estado de la superficie. Puedes rechazar estas herramientas opcionales.</p>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-    '<button id="aravenaAccept" type="button" style="padding:9px 14px;border:0;border-radius:7px;background:#c9972f;color:#171817;font-weight:700">Aceptar</button>' +
-    '<button id="aravenaReject" type="button" style="padding:9px 14px;border:1px solid #666;border-radius:7px;background:transparent;color:#fff">Rechazar</button>' +
+    '<button id="aravenaAccept" type="button" data-copy-en="Accept" style="padding:9px 14px;border:0;border-radius:7px;background:#c9972f;color:#171817;font-weight:700">Aceptar</button>' +
+    '<button id="aravenaReject" type="button" data-copy-en="Reject" style="padding:9px 14px;border:1px solid #666;border-radius:7px;background:transparent;color:#fff">Rechazar</button>' +
     '</div>';
 
   document.body.appendChild(banner);
