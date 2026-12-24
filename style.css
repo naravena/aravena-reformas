@@ -1415,37 +1415,6 @@ body.page-home .contact .btn-outline { border-color: rgba(var(--home-white-rgb),
 body.page-home .home-footer { padding: 24px 0 82px; background: var(--home-ink); color: rgba(var(--home-white-rgb), .78); font-size: 11px; }
 body.page-home .home-footer .footer { gap: 12px; }
 body.page-home .home-footer a { color: rgba(var(--home-white-rgb), .9); text-decoration: none; }
-body.page-home [data-analytics-consent-banner] {
-  border: 1px solid rgba(var(--home-white-rgb), .28) !important;
-  border-radius: 4px !important;
-  background: var(--home-ink) !important;
-  color: var(--home-white) !important;
-  box-shadow: 0 10px 30px rgba(var(--home-ink-rgb), .22) !important;
-  font-family: inherit !important;
-}
-body.page-home [data-analytics-consent-banner] p {
-  color: rgba(var(--home-white-rgb), .88) !important;
-  font-size: 14px !important;
-  line-height: 1.55 !important;
-}
-body.page-home #aravenaAccept {
-  border-radius: 3px !important;
-  background: var(--home-blue) !important;
-  color: var(--home-white) !important;
-}
-body.page-home #aravenaReject {
-  border-color: rgba(var(--home-white-rgb), .65) !important;
-  border-radius: 3px !important;
-  color: var(--home-white) !important;
-}
-@media (max-width: 720px) {
-  body.page-home [data-analytics-consent-banner] {
-    right: 12px !important;
-    bottom: calc(86px + env(safe-area-inset-bottom)) !important;
-    left: 12px !important;
-    padding: 13px !important;
-  }
-}
 body.page-home .mobile-quote-bar { display: none; }
 @media (max-width: 1050px) {
   body.page-home .home-header .nav { flex-wrap: wrap; padding: 14px 0; }
@@ -2294,9 +2263,6 @@ html[data-theme="dark"] .footer a {
   color: #f2efe7;
 }
 
-#aravenaAccept {
-  color: #171817 !important;
-}
 
 
 /* El texto dorado de contacto también debe contrastar en el tema claro. */
@@ -2452,7 +2418,6 @@ body:is(.page-service, .page-contact, .page-projects, .page-privacy) .site-heade
 
 body.page-home .mobile-quote-bar a { flex: 1; text-align: center; font-size: 15px; min-height: 46px; border-radius: 6px; }
 body.page-home .mobile-quote-bar a:last-child { background: #126346; color: white; }
-body.page-home:has([data-analytics-consent-banner]) .mobile-quote-bar { display: none; }
 body.page-home .quote-wizard [hidden] { display: none !important; }
 body.page-home .quote-wizard { min-width: 0; overflow-wrap: anywhere; }
 body.page-home .quote-wizard fieldset { min-width: 0; }

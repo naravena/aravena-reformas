@@ -5,28 +5,8 @@
   const lightbox = document.querySelector('.project-lightbox');
 
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'es';
-  const serviceCategories = {
-    other: 'other', white: 'interior_painting',
-    colour: 'colour_painting',
-    ceiling: 'ceiling_painting',
-    smoothing: 'wall_smoothing',
-    'gotelé': 'gotelé_removal',
-  };
-  const categoryForService = (value) => serviceCategories[value] || 'interior_painting';
   let activeFilter = 'all';
   const galleryStatus = document.querySelector('[data-gallery-status]');
-  const trackWizardEvent = (name, serviceCategory, stage) => {
-    document.dispatchEvent(new CustomEvent('aravena:analytics', {
-      detail: {
-        name,
-        params: {
-          event_location: 'quote_wizard',
-          service_category: categoryForService(serviceCategory),
-          wizard_stage: stage
-        }
-      }
-    }));
-  };
   const copy = {
     es: {
       step: (number) => `Paso ${number} de 3`,
@@ -149,12 +129,7 @@
       : t('Pared o techo a tratar (m²)', 'Wall or ceiling area (m²)');
   };
   const error = form.querySelector('#serviceError');
-  let started = false;
   form.addEventListener('input', (event) => {
-    if (!started) {
-      started = true;
-      trackWizardEvent('quote_started', form.elements.service.value, 1);
-    }
     error.hidden = true;
     clearErrors();
     if (event.target.name === 'basis') {
@@ -186,8 +161,6 @@
     const message = [t('Hola, ¿podéis valorar este trabajo?', 'Hello, could you quote for this work?'), summary,
       estimate && t('Orientación inicial: ', 'Starting estimate: ') + estimate].filter(Boolean).join('\n');
     whatsappLink.href = 'https://wa.me/34613112148?text=' + encodeURIComponent(message);
-    whatsappLink.dataset.serviceCategory = categoryForService(service.value);
-    return priced;
   };
 
   nextButton.addEventListener('click', () => {
@@ -206,9 +179,8 @@
       areaInput.focus();
       return;
     }
-    trackWizardEvent('quote_step_completed', service, currentStep);
     if (currentStep < 3) return showStep(currentStep + 1);
-    if (renderQuoteSummary()) trackWizardEvent('estimate_generated', service, 3);
+    renderQuoteSummary();
     showStep('result');
   });
 
@@ -219,7 +191,6 @@
 
   resetButton.addEventListener('click', () => {
     form.reset();
-    started = false;
     updateArea();
     clearErrors();
     showStep(1);

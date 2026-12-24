@@ -229,7 +229,7 @@
       },
       privacidad: {
         title: 'Política de privacidad',
-        updated: 'Última actualización: 24 de septiembre de 2026',
+        updated: 'Última actualización: 24 de diciembre de 2026',
         notice: 'Texto preparado para la web actual de Aravena Reformas y Pintura. Antes de publicarlo, completa los datos legales indicados entre corchetes y revisa el contenido con un profesional si tienes dudas sobre tu actividad concreta.',
         h1: '1. Responsable del tratamiento',
         h2: '2. Qué datos personales tratamos',
@@ -238,7 +238,7 @@
         h5: '5. Conservación',
         h6: '6. Destinatarios',
         h7: '7. Derechos',
-        h8: '8. Cookies y analítica',
+        h8: '8. Preferencias del navegador',
         h9: '9. Seguridad',
         h10: '10. Cambios en esta política',
         p1: '<strong>Nombre comercial:</strong> Aravena Reformas y Pintura',
@@ -248,7 +248,7 @@
         p5: '<strong>Ubicación de actividad:</strong> Málaga, España',
         p6: '<strong>Correo electrónico:</strong> <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>',
         p7: '<strong>Teléfono:</strong> <a href="tel:+34613112148">+34 613 112 148</a>',
-        p8: 'La web no incorpora un formulario de contacto propio. El asistente prepara una estimación en el navegador. Si se aceptan las herramientas de analítica, estas pueden registrar la categoría de trabajo elegida y la sección utilizada; no reciben los metros, la localidad ni el estado de la superficie. Al abrir WhatsApp se comparte con ese servicio el borrador preparado, que solo se envía como mensaje si la persona lo confirma.',
+        p8: 'La web no incorpora un formulario de contacto propio. El asistente prepara una estimación en el navegador. Al abrir WhatsApp se comparte con ese servicio el borrador preparado, que solo se envía como mensaje si la persona lo confirma.',
         p9: 'Cuando una persona nos contacta voluntariamente, podemos tratar los datos que facilite, como nombre, teléfono, correo electrónico y la información necesaria para atender su consulta o preparar un presupuesto.',
         p10: 'Los datos se utilizan para atender consultas, valorar solicitudes de presupuesto, comunicarnos con potenciales clientes y, cuando corresponda, gestionar la relación comercial y la prestación de los servicios contratados.',
         p11: 'La base jurídica dependerá del contexto del contacto: el consentimiento cuando la persona solicita voluntariamente información o contacto, la aplicación de medidas precontractuales cuando sea necesario preparar un presupuesto o responder a una solicitud, y el cumplimiento de obligaciones legales cuando corresponda.',
@@ -258,12 +258,10 @@
         p15: 'La persona interesada puede solicitar acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, cuando proceda, y puede retirar un consentimiento previamente prestado.',
         p16: 'Para ejercer estos derechos puede escribir a <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>, indicando el derecho que desea ejercer y aportando la información necesaria para identificar la solicitud.',
         p17: 'También puede presentar una reclamación ante la Agencia Española de Protección de Datos si considera que el tratamiento no se ajusta a la normativa aplicable.',
-        p18: 'Si la persona usuaria acepta el aviso de preferencias, la web activa Google Analytics 4, el píxel de medición publicitaria de OpenAI y Vercel Web Analytics para medir visitas e interacciones, incluidas las vistas de tarifas y proyectos y el uso del asistente de presupuesto.',
-        p19: 'La analítica puede registrar las vistas de proyectos y tarifas, los pasos del asistente, las categorías de trabajo y los clics en enlaces de contacto, pero no los metros, la localidad ni el estado de la superficie. Un clic en WhatsApp no confirma que se haya enviado un mensaje; un clic en teléfono no confirma que se haya realizado o contestado una llamada; y un clic en correo no confirma que se haya enviado un mensaje. La web no incorpora un formulario propio que permita confirmar automáticamente la recepción de una solicitud de presupuesto.',
-        p20: 'La persona usuaria puede rechazar las herramientas de analítica y medición publicitaria desde el aviso de preferencias. Si las acepta, la preferencia se guarda en el navegador; para cambiarla, puede borrar los datos del sitio y cargarlo de nuevo.',
-        p21: 'Google, OpenAI y Vercel pueden tratar datos técnicos y de interacción conforme a sus respectivas políticas y condiciones.',
-        p22: 'Se aplicarán medidas técnicas y organizativas adecuadas a los datos tratados, atendiendo a la naturaleza del tratamiento y a los riesgos que puedan existir.',
-        p23: 'Esta política podrá actualizarse cuando cambien la actividad del sitio, los tratamientos realizados o la normativa aplicable. La fecha de actualización aparecerá al inicio de la página.'
+        p18: 'La web guarda en este navegador tus preferencias de idioma y tema para aplicarlas en próximas visitas.',
+        p19: 'Puedes borrar estas preferencias desde la configuración de datos del sitio de tu navegador.',
+        p20: 'Se aplicarán medidas técnicas y organizativas adecuadas a los datos tratados, atendiendo a la naturaleza del tratamiento y a los riesgos que puedan existir.',
+        p21: 'Esta política podrá actualizarse cuando cambien la actividad del sitio, los tratamientos realizados o la normativa aplicable. La fecha de actualización aparecerá al inicio de la página.'
       }
     },
     en: {
@@ -486,7 +484,7 @@
       },
       privacidad: {
         title: 'Privacy policy',
-        updated: 'Last updated: 24 September 2026',
+        updated: 'Last updated: 24 December 2026',
         notice: 'Text prepared for the current Aravena Reformas y Pintura website. Before publishing it, complete the legal information shown in brackets and have it reviewed by a professional if you have questions about your specific activity.',
         h1: '1. Data controller',
         h2: '2. Personal data we process',
@@ -495,7 +493,7 @@
         h5: '5. Retention',
         h6: '6. Recipients',
         h7: '7. Rights',
-        h8: '8. Cookies and analytics',
+        h8: '8. Browser preferences',
         h9: '9. Security',
         h10: '10. Changes to this policy',
         p1: '<strong>Trading name:</strong> Aravena Reformas y Pintura',
@@ -505,7 +503,7 @@
         p5: '<strong>Business location:</strong> Málaga, Spain',
         p6: '<strong>Email:</strong> <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>',
         p7: '<strong>Phone:</strong> <a href="tel:+34613112148">+34 613 112 148</a>',
-        p8: 'The website does not have its own contact-submission form. The estimate guide works in the browser. If analytics is accepted, it may record the selected work category and page section, but not square metres, locality or surface condition. Opening WhatsApp shares the prepared draft with that service; it is sent as a message only if the user confirms it.',
+        p8: 'The website does not have its own contact-submission form. The estimate guide works in the browser. Opening WhatsApp shares the prepared draft with that service; it is sent as a message only if the user confirms it.',
         p9: 'When someone contacts us voluntarily, we may process the information they provide, such as their name, phone number, email address and information needed to answer their enquiry or prepare a quote.',
         p10: 'Data is used to answer enquiries, assess quote requests, communicate with potential customers and, where applicable, manage the commercial relationship and provide contracted services.',
         p11: 'The legal basis depends on the context of the contact: consent when someone voluntarily requests information or contact, pre-contractual measures when needed to prepare a quote or respond to a request, and compliance with legal obligations when applicable.',
@@ -515,12 +513,10 @@
         p15: 'The data subject may request access, rectification, erasure, objection, restriction of processing and portability where applicable, and may withdraw consent previously given.',
         p16: 'To exercise these rights, write to <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>, stating which right you wish to exercise and providing the information needed to identify the request.',
         p17: 'You may also lodge a complaint with the Spanish Data Protection Agency if you consider that the processing does not comply with applicable law.',
-        p18: 'If the user accepts the preferences notice, the website enables Google Analytics 4, the OpenAI advertising measurement pixel and Vercel Web Analytics to measure visits and interactions, including pricing and project views and use of the estimate guide.',
-        p19: 'Analytics may record project and pricing views, quote-guide steps, work categories and contact-link clicks, but not square metres, locality or surface condition. A click on WhatsApp does not confirm that a message was sent; a click on the phone link does not confirm that a call was made or answered; and a click on the email link does not confirm that an email was sent. The website does not include its own form to confirm receipt of a quote request automatically.',
-        p20: 'The user can reject optional analytics and advertising measurement through the preferences notice. If accepted, the choice is stored in the browser; to change it, the user can clear the site data and reload the website.',
-        p21: 'Google, OpenAI and Vercel may process technical and interaction data under their respective policies and terms.',
-        p22: 'Appropriate technical and organisational measures will be applied to the data processed, taking into account the nature of the processing and the risks involved.',
-        p23: 'This policy may be updated when the website activity, processing operations or applicable law change. The update date will appear at the top of the page.'
+        p18: 'This website stores your language and theme preferences in this browser for future visits.',
+        p19: 'You can clear these preferences in your browser’s site data settings.',
+        p20: 'Appropriate technical and organisational measures will be applied to the data processed, taking into account the nature of the processing and the risks involved.',
+        p21: 'This policy may be updated when the website activity, processing operations or applicable law change. The update date will appear at the top of the page.'
       }
     }
   };
@@ -1445,10 +1441,10 @@
 
     box.innerHTML =
       '<strong>' + t.quoteBoxPhone + '</strong><br>' +
-      '<a href="' + phoneHref + '" data-analytics-event="phone_click">613 112 148</a><br>' +
-      '<a class="btn" href="' + whatsappHref + '" target="_blank" rel="noopener" data-analytics-event="whatsapp_click">' + T[lang].common.quoteButton + '</a><br><br>' +
+      '<a href="' + phoneHref + '">613 112 148</a><br>' +
+      '<a class="btn" href="' + whatsappHref + '" target="_blank" rel="noopener">' + T[lang].common.quoteButton + '</a><br><br>' +
       '<strong>' + t.quoteBoxEmail + '</strong><br>' +
-      '<a href="' + emailHref + '" data-analytics-event="email_click">info@aravenareformas.es</a><br><br>' +
+      '<a href="' + emailHref + '">info@aravenareformas.es</a><br><br>' +
       '<strong>' + t.quoteBoxLocation + '</strong><br>' +
       T[lang].common.malagaSpain;
 
@@ -1473,7 +1469,7 @@
     const headings = [t.h1,t.h2,t.h3,t.h4,t.h5,t.h6,t.h7,t.h8,t.h9,t.h10];
     setTextAll('main section h2', headings);
 
-    const paragraphs = [t.p1,t.p2,t.p3,t.p4,t.p5,t.p6,t.p7,t.p8,t.p9,t.p10,t.p11,t.p12,t.p13,t.p14,t.p15,t.p16,t.p17,t.p18,t.p19,t.p20,t.p21,t.p22,t.p23];
+    const paragraphs = [t.p1,t.p2,t.p3,t.p4,t.p5,t.p6,t.p7,t.p8,t.p9,t.p10,t.p11,t.p12,t.p13,t.p14,t.p15,t.p16,t.p17,t.p18,t.p19,t.p20,t.p21];
     document.querySelectorAll('main section p').forEach((el, index) => {
       if (paragraphs[index] != null) el.innerHTML = paragraphs[index];
     });

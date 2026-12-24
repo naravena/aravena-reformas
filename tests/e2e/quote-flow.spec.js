@@ -9,8 +9,8 @@ test.beforeEach(async ({page}) => {
   await page.goto('/');
 });
 
-test('direct contact works without consent', async ({page}) => {
-  await page.click('#aravenaReject');
+test('direct contact works without tracking', async ({page}) => {
+  await expect(page.locator('[data-analytics-consent-banner]')).toHaveCount(0);
   expect(new URL(await page.locator('.hero-actions a').first().getAttribute('href')).pathname).toBe('/34613112148');
   for (const width of [360,390,430,768,1440]) {
     await page.setViewportSize({width,height:800});
@@ -22,7 +22,6 @@ test('direct contact works without consent', async ({page}) => {
 
 for (const mode of ['surface','floor','unknown','other']) {
   test('quote path ' + mode, async ({page}) => {
-    await page.click('#aravenaAccept');
     const next = page.locator('[data-wizard-next]');
     await page.check('[name=service][value=' + (mode === 'other' ? 'other' : 'white') + ']');
     await next.click();
@@ -44,10 +43,7 @@ for (const mode of ['surface','floor','unknown','other']) {
       a.addEventListener('click', e => e.preventDefault(), {once:true});
       a.click();
     });
-    const calls = await page.evaluate(() => window.oaiq.q.map(args => [...args]));
-    const names = calls.filter(c => c[0] === 'measure').map(c => c[3].custom_event_name);
-    expect(names).toEqual(['quote_started', ...(mode === 'surface' ? ['estimate_generated'] : []), 'whatsapp_click']);
-    expect(JSON.stringify(calls)).not.toContain('Mijas');
+    expect(await page.evaluate(() => Boolean(window.gtag || window.oaiq || window.va))).toBe(false);
     await page.click('[data-wizard-back]');
     await expect(page.locator('#quoteCity')).toHaveValue('Mijas & costa');
   });

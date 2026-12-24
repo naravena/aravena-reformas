@@ -136,7 +136,7 @@ test('theme changes and persists after reload', async ({ page }) => {
 
 test('contact links retain WhatsApp, phone and email destinations', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('a[data-analytics-event="whatsapp_click"][href^="https://wa.me/"]').first()).toHaveCount(1);
+  await expect(page.locator('a[href^="https://wa.me/"]').first()).toHaveCount(1);
   await expect(page.locator('a[href^="tel:+34613112148"]').first()).toHaveCount(1);
   await expect(page.locator('a[href^="mailto:info@aravenareformas.es"]').first()).toHaveCount(1);
 });
@@ -274,16 +274,16 @@ test('service-page cards stack in a single aligned column on mobile widths', asy
 });
 
 
-test('privacy copy keeps analytics, consent, provider and security paragraphs aligned in both languages', async ({ page }) => {
+test('privacy copy keeps browser preferences and security paragraphs aligned in both languages', async ({ page }) => {
   await page.goto('/privacidad.html');
   const sections = page.locator('main section');
-  const analytics = sections.nth(7);
-  await expect(analytics.locator('p')).toHaveCount(4);
-  await expect(analytics.locator('p').nth(1)).toContainText('Un clic en WhatsApp no confirma');
+  const preferences = sections.nth(7);
+  await expect(preferences.locator('p')).toHaveCount(2);
+  await expect(preferences.locator('p').nth(1)).toContainText('Puedes borrar estas preferencias');
   await expect(sections.nth(8).locator('p')).toContainText('Se aplicarán medidas técnicas');
 
   await page.locator('[data-language="en"]').click();
-  await expect(analytics.locator('p').nth(1)).toContainText('A click on WhatsApp does not confirm');
+  await expect(preferences.locator('p').nth(1)).toContainText('You can clear these preferences');
   await expect(sections.nth(8).locator('p')).toContainText('Appropriate technical and organisational measures');
 });
 

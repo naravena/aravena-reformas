@@ -156,9 +156,9 @@ test('robots.txt does not block paths that need a crawlable noindex directive', 
 
 test('privacy translations cover all static policy paragraphs', () => {
   const i18n = fs.readFileSync(path.join(ROOT, 'i18n.js'), 'utf8');
-  assert.match(i18n, /const paragraphs = \[t\.p1,[^\]]*t\.p23\]/);
-  assert.match(i18n, /p23: 'Esta política podrá actualizarse/);
-  assert.match(i18n, /p23: 'This policy may be updated/);
+  assert.match(i18n, /const paragraphs = \[t\.p1,[^\]]*t\.p21\]/);
+  assert.match(i18n, /p21: 'Esta política podrá actualizarse/);
+  assert.match(i18n, /p21: 'This policy may be updated/);
 });
 
 test('sitemap lastmod reflects the latest shared translation and content update', () => {
@@ -169,4 +169,11 @@ test('sitemap lastmod reflects the latest shared translation and content update'
 test('project gallery has its own sitemap modification date', () => {
   const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   assert.ok(xml.includes('<loc>https://www.aravenareformas.es/proyectos/</loc><lastmod>2026-11-11</lastmod>'));
+});
+
+test('published pages do not load measurement scripts', () => {
+  for (const {file} of [...ROUTES, {file:'privacidad.html'}, {file:'qr/tarjeta/index.html'}]) {
+    const html = fs.readFileSync(path.join(ROOT,file),'utf8');
+    assert.doesNotMatch(html, /analytics[.]js|oaiq|googletagmanager|_vercel[/]insights|data-analytics-/i, file);
+  }
 });
