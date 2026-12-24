@@ -2449,3 +2449,27 @@ body:is(.page-service, .page-contact, .page-projects, .page-privacy) .site-heade
   .site-header .brand-name { font-size: 12px; letter-spacing: .04em; }
   .site-header .brand-name span { font-size: 8px; letter-spacing: .08em; }
 }
+
+body.page-home .mobile-quote-bar a { flex: 1; text-align: center; font-size: 15px; min-height: 46px; border-radius: 6px; }
+body.page-home .mobile-quote-bar a:last-child { background: #126346; color: white; }
+body.page-home:has([data-analytics-consent-banner]) .mobile-quote-bar { display: none; }
+body.page-home .quote-wizard [hidden] { display: none !important; }
+body.page-home .quote-wizard { min-width: 0; overflow-wrap: anywhere; }
+body.page-home .quote-wizard fieldset { min-width: 0; }
+body.page-home .wizard-controls { flex-wrap: wrap; }
+body.page-home .quote-wizard :is(input,button,a) { scroll-margin-block: 100px; }
+body.page-home [data-wizard-summary-title] { white-space: pre-line; }
+body.page-home .quote-intro a { display: inline-block; margin-top: 16px; }
+@media (max-width: 900px) {
+  body.page-home .home-header .nav { gap: 6px; flex-wrap: nowrap; padding: 10px 0; }
+  body.page-home .home-header .brand { margin-right: auto; gap: 6px; }
+  body.page-home .home-header .theme-toggle, body.page-home .home-header .language-switcher { margin: 0; }
+  body.page-home .home-header .menu { order: 3; min-height: 40px; padding: 0 8px; color: var(--home-ink); background: transparent; border: 1px solid currentColor; border-radius: 5px; }
+  body.page-home #mainNav { display: none; top: 100%; inset-inline: 0; width: auto; background: var(--home-paper); padding: 10px 20px; z-index: 25; }
+  body.page-home #mainNav.open { display: grid; gap: 0; justify-content: stretch; }
+}
+@media (max-width: 460px) {
+  body.page-home .home-header .brand-name span { display: none; }
+  body.page-home .home-header .nav { width: calc(100% - 24px); }
+  body.page-home .hero { padding-top: 32px; }
+}

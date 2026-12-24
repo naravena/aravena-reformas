@@ -6,7 +6,7 @@
 
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'es';
   const serviceCategories = {
-    white: 'interior_painting',
+    other: 'other', white: 'interior_painting',
     colour: 'colour_painting',
     ceiling: 'ceiling_painting',
     smoothing: 'wall_smoothing',
@@ -16,7 +16,7 @@
   let activeFilter = 'all';
   const galleryStatus = document.querySelector('[data-gallery-status]');
   const trackWizardEvent = (name, serviceCategory, stage) => {
-    window.dispatchEvent(new CustomEvent('aravena:analytics', {
+    document.dispatchEvent(new CustomEvent('aravena:analytics', {
       detail: {
         name,
         params: {
@@ -32,8 +32,6 @@
       step: (number) => `Paso ${number} de 3`,
       areaRequired: 'Indica una superficie real entre 1 y 1.000 m² para continuar.',
       estimate: (amount) => `Desde ${amount.toLocaleString('es-ES')} € + IVA`,
-      summary: (service, area, city) => `${service} · ${area} m² de superficie${city ? ` · ${city}` : ''}`,
-      message: (service, area, condition, city, amount) => `Hola Aravena Reformas, quiero consultar un presupuesto.\n\nTrabajo: ${service}\nSuperficie aproximada: ${area} m² de pared o techo\nEstado: ${condition}\nLocalidad: ${city || 'Málaga'}\nOrientación publicada: desde ${amount.toLocaleString('es-ES')} € + IVA\n\n¿Podéis valorar el trabajo? Entiendo que el precio final dependerá del estado y el alcance.`,
       condition: { normal: 'Estado normal', repair: 'Necesita alguna reparación', unsure: 'No estoy seguro' },
       lightbox: 'Fotografía del proyecto ampliada',
       filterResults: (name, count) => `Se ${count === 1 ? 'muestra' : 'muestran'} ${count} ${count === 1 ? 'proyecto' : 'proyectos'} de ${name}.`,
@@ -43,8 +41,6 @@
       step: (number) => `Step ${number} of 3`,
       areaRequired: 'Enter an actual surface area between 1 and 1,000 m² to continue.',
       estimate: (amount) => `From €${amount.toLocaleString('en-GB')} + VAT`,
-      summary: (service, area, city) => `${service} · ${area} m² of surface${city ? ` · ${city}` : ''}`,
-      message: (service, area, condition, city, amount) => `Hello Aravena Reformas, I’d like to ask about a quote.\n\nWork: ${service}\nApproximate surface: ${area} m² of wall or ceiling\nCondition: ${condition}\nLocation: ${city || 'Málaga'}\nPublished guide price: from €${amount.toLocaleString('en-GB')} + VAT\n\nCould you assess the work? I understand the final price depends on condition and scope.`,
       condition: { normal: 'In normal condition', repair: 'Some repairs needed', unsure: 'I’m not sure' },
       lightbox: 'Expanded project photograph',
       filterResults: (name, count) => `Showing ${count} ${count === 1 ? 'project' : 'projects'} for ${name}.`,
@@ -120,7 +116,7 @@
     if (!isResult) stepLabel.textContent = copy[language()].step(step);
     progress.setAttribute('aria-valuenow', String(isResult ? 3 : step));
     progressFill.style.width = `${isResult ? 100 : (step / 3) * 100}%`;
-    backButton.hidden = step === 1 || isResult;
+    backButton.hidden = step === 1;
     nextButton.hidden = isResult;
     resetButton.hidden = !isResult;
     form.querySelector('.wizard-controls').hidden = false;
@@ -128,7 +124,7 @@
       const panel = panels.find((entry) => entry.hidden === false);
       const focusTarget = isResult
         ? panel?.querySelector('.wizard-whatsapp')
-        : panel?.querySelector('input:not([type="radio"])') || panel?.querySelector('input[type="radio"]');
+        : panel?.querySelector('input:checked') || panel?.querySelector('input');
       focusTarget?.focus();
     }
   };
@@ -141,81 +137,97 @@
     areaInput.removeAttribute('aria-invalid');
   };
 
+  const basis = () => form.elements.basis.value;
+  const en = () => language() === 'en';
+  const t = (es, english) => en() ? english : es;
+  const updateArea = () => {
+    const unknown = basis() === 'unknown';
+    form.querySelector('#measurements').hidden = unknown;
+    areaInput.disabled = unknown;
+    form.querySelector('.area-label').textContent = basis() === 'floor'
+      ? t('Superficie de la vivienda (m²)', 'Floor area (m²)')
+      : t('Pared o techo a tratar (m²)', 'Wall or ceiling area (m²)');
+  };
+  const error = form.querySelector('#serviceError');
+  let started = false;
+  form.addEventListener('input', (event) => {
+    if (!started) {
+      started = true;
+      trackWizardEvent('quote_started', form.elements.service.value, 1);
+    }
+    error.hidden = true;
+    clearErrors();
+    if (event.target.name === 'basis') {
+      areaInput.value = '';
+      updateArea();
+    }
+  });
+  form.addEventListener('submit', event => event.preventDefault());
   const renderQuoteSummary = () => {
     const service = form.querySelector('[name="service"]:checked');
-    const condition = form.querySelector('[name="condition"]:checked');
+    const label = en() ? service.dataset.labelEn : service.dataset.labelEs;
+    const rate = Number(service.dataset.rate);
+    const priced = basis() === 'surface' && rate > 0;
     const area = Number(areaInput.value);
-    if (!service || !condition || !Number.isFinite(area) || area < 1 || area > 1000) return null;
-
-    const amount = Number(service.dataset.rate) * area;
-    const city = form.querySelector('[name="city"]').value.trim().slice(0, 80);
-    const serviceLabel = service.dataset[`label${language() === 'en' ? 'En' : 'Es'}`];
-    const conditionLabel = copy[language()].condition[condition.value];
-    const areaLabel = area.toLocaleString(language() === 'en' ? 'en-GB' : 'es-ES', { maximumFractionDigits: 1 });
-    form.querySelector('[data-wizard-summary-title]').textContent = copy[language()].summary(serviceLabel, areaLabel, city);
-    form.querySelector('[data-wizard-estimate]').textContent = copy[language()].estimate(amount);
-    const message = copy[language()].message(serviceLabel, areaLabel, conditionLabel, city, amount);
-    whatsappLink.href = `https://wa.me/34613112148?text=${encodeURIComponent(message)}`;
+    const size = area.toLocaleString(en() ? 'en-GB' : 'es-ES');
+    const estimate = priced ? copy[language()].estimate(Math.round(rate * area * 100) / 100) : '';
+    const summary = [
+      label,
+      basis() === 'unknown' ? t('Medidas por confirmar', 'Measurements pending')
+        : (basis() === 'floor' ? t('Vivienda', 'Floor area') : t('Pared o techo', 'Wall or ceiling')) + ': ' + size + ' m²',
+      copy[language()].condition[form.elements.condition.value],
+      form.elements.city.value.trim(),
+      form.elements.rooms.value.trim(),
+      form.elements.dates.value.trim()
+    ].filter(Boolean).join('\n');
+    form.querySelector('[data-wizard-summary-title]').textContent = summary;
+    form.querySelector('[data-wizard-estimate]').textContent = estimate || t('Valoración personalizada', 'Individual assessment');
+    form.querySelector('.estimate-disclaimer').hidden = !priced;
+    const message = [t('Hola, ¿podéis valorar este trabajo?', 'Hello, could you quote for this work?'), summary,
+      estimate && t('Orientación inicial: ', 'Starting estimate: ') + estimate].filter(Boolean).join('\n');
+    whatsappLink.href = 'https://wa.me/34613112148?text=' + encodeURIComponent(message);
     whatsappLink.dataset.serviceCategory = categoryForService(service.value);
-    return service.value;
+    return priced;
   };
 
   nextButton.addEventListener('click', () => {
     clearErrors();
-    if (currentStep === 1) {
-      const selectedService = form.querySelector('[name="service"]:checked');
-      if (!selectedService) {
-        form.querySelector('[name="service"]')?.focus();
-        return;
-      }
-      trackWizardEvent('quote_step_completed', selectedService.value, 1);
-      showStep(2);
-    } else if (currentStep === 2) {
-      const area = Number(areaInput.value);
-      if (!Number.isFinite(area) || area < 1 || area > 1000) {
-        areaError.textContent = copy[language()].areaRequired;
-        areaError.hidden = false;
-        areaInput.setAttribute('aria-invalid', 'true');
-        areaInput.focus();
-        return;
-      }
-      const selectedService = form.querySelector('[name="service"]:checked');
-      trackWizardEvent('quote_step_completed', selectedService?.value, 2);
-      showStep(3);
-    } else if (currentStep === 3) {
-      const service = form.querySelector('[name="service"]:checked');
-      const condition = form.querySelector('[name="condition"]:checked');
-      const area = Number(areaInput.value);
-      if (!service || !condition || !Number.isFinite(area) || area < 1 || area > 1000) {
-        estimateMessage.textContent = copy[language()].areaRequired;
-        estimateMessage.hidden = false;
-        return;
-      }
-      const completedService = renderQuoteSummary();
-      if (!completedService) {
-        estimateMessage.textContent = copy[language()].areaRequired;
-        estimateMessage.hidden = false;
-        return;
-      }
-      trackWizardEvent('quote_step_completed', completedService, 3);
-      trackWizardEvent('quote_completed', completedService, 3);
-      showStep('result');
+    const service = form.elements.service.value;
+    if (!service) {
+      error.hidden = false;
+      form.querySelector('[name="service"]').focus();
+      return;
     }
+    if (currentStep === 2 && basis() !== 'unknown' &&
+        (!areaInput.value || !areaInput.validity.valid)) {
+      areaError.textContent = copy[language()].areaRequired;
+      areaError.hidden = false;
+      areaInput.setAttribute('aria-invalid', 'true');
+      areaInput.focus();
+      return;
+    }
+    trackWizardEvent('quote_step_completed', service, currentStep);
+    if (currentStep < 3) return showStep(currentStep + 1);
+    if (renderQuoteSummary()) trackWizardEvent('estimate_generated', service, 3);
+    showStep('result');
   });
 
   backButton.addEventListener('click', () => {
     clearErrors();
-    showStep(currentStep - 1);
+    showStep(currentStep === 'result' ? 3 : currentStep - 1);
   });
 
   resetButton.addEventListener('click', () => {
     form.reset();
+    started = false;
+    updateArea();
     clearErrors();
     showStep(1);
     form.querySelector('[name="service"]')?.focus();
   });
 
   document.addEventListener('aravena:language-changed', () => {
+    updateArea();
     if (currentStep === 'result') renderQuoteSummary();
     else showStep(currentStep, { focus: false });
     updateGallery();
@@ -229,5 +241,6 @@
     }
   });
 
+  updateArea();
   showStep(1, { focus: false });
 })();

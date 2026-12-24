@@ -75,6 +75,9 @@
   const sendWizardEvent = (event) => {
     if (!(event instanceof CustomEvent) || !event.detail?.name) return;
     send(event.detail.name, event.detail.params || {});
+    if (['quote_started', 'estimate_generated'].includes(event.detail.name)) {
+      sendOpenAIContactEvent(event.detail.name);
+    }
   };
 
   const trackVisibleSections = () => {
@@ -117,6 +120,8 @@
 
   const sendOpenAIContactEvent = (eventName) => {
     const eventMap = {
+      quote_started: 'quote_started',
+      estimate_generated: 'estimate_generated',
       whatsapp_click: 'whatsapp_click',
       phone_click: 'phone_click',
       email_click: 'email_click'
