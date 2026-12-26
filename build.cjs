@@ -60,5 +60,33 @@ for(const path of pages){
  }
  if(!html.includes('class="breadcrumbs"')&&path!=='/')html=html.replace(/<main[^>]*>/,'$&<nav class="breadcrumbs">'+link(nav[0])+' / <span data-copy-en="Privacy">Privacidad</span></nav>');
  html=html.replace(/(value="([^"]+)" data-label-es="[^"]+" data-label-en="[^"]+" data-rate=")\d+/g,(_,prefix,key)=>prefix+rates[key]);
+ // Keep related navigation indexable without client-side rendering.
+ if(service || html.includes('class="reading"')){
+   const related = service && groups[2][2].includes(service) ? groups[2][2] : [services[0],...groups[1][2]];
+   const links=related.filter(item=>item!==service).slice(0,2).map(([key,es,en])=>link([pathFor(key),es,en]));
+   const next=`<aside class="related"><strong data-copy-en="Related services">Servicios relacionados</strong>
+     ${links.join('\n')}${quote}</aside>`;
+   html=html.replace(/\s*<aside class="related">[^]*?<\/aside>/,'').replace('</main>', '\n'+next+'</main>');
+ }
+ if(html.includes('class="contents"')){
+   const headings=Array.from(html.matchAll(/<h2[^>]* id="([^"]+)"[^>]*>(.*?)<\/h2>/g));
+   const entries=headings.map(([,id,title])=>`<li><a href="#${id}">${title}</a></li>`);
+   html=html.replace(/(<details class="contents">.*?<ol>).*?<\/ol>/,'$1'+entries.join('')+'</ol>');
+ }
+ html=html.replace(/aria-label="Migas de pan"(?: data-aria-label-en="Breadcrumbs")?/g,'aria-label="Migas de pan" data-aria-label-en="Breadcrumbs"');
+ if(service) html=html.replace(/(class="portfolio"[^>]*><img src=")[^"]+"/,`$1/assets/proyectos/${service[3]}.webp"`);
+ // Rate rows follow the same published order as the five priced wizard choices.
+ const amounts=Object.values(rates);
+ let row=0;
+ html=html.replace(/(<div class="price-row">.*?<strong>)\d+/g,(_,prefix)=>prefix+amounts[row++]);
+ row=0;
+ html=html.replace(/<td><strong data-copy-en="From €\d+\/m² \+ VAT">Desde \d+ €\/m² \+ IVA/g,()=>{
+   const value=amounts[row++];
+   return `<td><strong data-copy-en="From €${value}/m² + VAT">Desde ${value} €/m² + IVA`;
+ });
+ html=html.replace(/(name="service" value="([^"]+)"[^>]*data-rate="\d+"[^]*?<small data-copy-en="From €)\d+(\/m² \+ VAT">Desde )\d+/g,(_,prefix,key,middle)=>prefix+rates[key]+middle+rates[key]);
+
+
  fs.writeFileSync(file,html);
 }
+

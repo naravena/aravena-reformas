@@ -177,3 +177,23 @@ test('published pages do not load measurement scripts', () => {
     assert.doesNotMatch(html, /analytics[.]js|oaiq|googletagmanager|_vercel[/]insights|data-analytics-/i, file);
   }
 });
+
+test('all pages share the service catalogue and direct contact controls', () => {
+  const files = [...ROUTES.map(route => route.file), 'privacidad.html', 'proyectos/plantilla/index.html'];
+  for (const file of files) {
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    assert.equal(html.match(/<header class="mast">/g)?.length, 1, file);
+    assert.equal(html.match(/<footer class="end">/g)?.length, 1, file);
+    const catalog = html.split('<div id="catalog">')[1].split('<a class="estimate"')[0];
+    assert.equal(new Set([...catalog.matchAll(/href="([^"]+)"/g)].map(m => m[1])).size, 11, file);
+    assert.match(html, /class="mobile-quote-bar"><a href="tel:\+34613112148".*https:\/\/wa.me\/34613112148/);
+    assert.doesNotMatch(html, /href="https:\/\/www.aravenareformas.es\/[^"]*" data-nav/);
+  }
+});
+
+test('the card QR redirects on the current host and has a fallback link', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'qr/tarjeta/index.html'), 'utf8');
+  assert.match(html, /const destination = '\/';/);
+  assert.match(html, /window.location.replace\(destination\)/);
+  assert.match(html, /href="\/">Continuar/);
+});

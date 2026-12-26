@@ -7,7 +7,10 @@
     "test": "npm run test:static && npm run test:e2e",
     "test:static": "node --test tests/static-site.test.js tests/portfolio-gallery.test.cjs",
     "test:e2e": "playwright test",
-    "test:production": "node tests/production-smoke.mjs"
+    "test:production": "node tests/production-smoke.mjs",
+    "build": "node build.cjs",
+    "scan": "node tests/scan.cjs despues",
+    "matrix": "node tests/matrix.cjs"
   },
   "keywords": [],
   "author": "",
