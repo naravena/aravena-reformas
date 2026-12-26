@@ -126,7 +126,7 @@ for (const path of pages) {
   const header = `<header class="mast"><div class="wrap">
  <button id="menuBtn" aria-controls="navigation" aria-expanded="false" data-copy-en="Menu">Menú</button>
  <nav id="navigation" aria-label="Principal" data-aria-label-en="Main">
- <div id="mainNav">${nav.map((item, i) => (i === 1 ? '<div class="disclosure">' + link(item) + '<button id="serviceToggle" aria-expanded="false" aria-controls="catalog" aria-label="Ver servicios" data-aria-label-en="Show services">⌄</button></div>' : link(item))).join('\n')}</div>
+ <div id="mainNav">${nav.map((item, i) => (i === 1 ? '<div class="disclosure">' + link(item) + '<button id="serviceToggle" aria-expanded="false" aria-controls="catalog" aria-label="Ver servicios" data-aria-label-en="Show services"></button></div>' : link(item))).join('\n')}</div>
  <div id="catalog">${catalog}</div>${quote}</nav>
  <button class="theme-toggle" aria-label="Tema">☾</button>
  <a class="brand" href="/"><span class="brand-name">Aravena<span>Reformas y pintura</span></span><img class="brand-mark" src="/assets/icon/logo-icon-light.svg" width="44" height="44" alt="Aravena Reformas"></a>

@@ -58,3 +58,16 @@ test('keyboard closes the catalogue and restores focus', async ({ page }) => {
   await expect(page.locator('#catalog')).toBeHidden();
   await expect(button).toBeFocused();
 });
+
+test('hero photo follows the copy and the service chevron has no text glyph', async ({page}) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [768, 1220, 1440, 1920]) {
+    await page.setViewportSize({width, height: 900});
+    const copy = await page.locator('.hero-copy').boundingBox();
+    const photo = await page.locator('.hero-photo img').boundingBox();
+    expect(Math.abs(photo.height - copy.height)).toBeLessThan(2);
+    expect(Math.abs(photo.y - copy.y)).toBeLessThan(2);
+  }
+  await expect(page.locator('#serviceToggle')).toHaveText('');
+});
