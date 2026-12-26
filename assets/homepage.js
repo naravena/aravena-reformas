@@ -163,7 +163,14 @@
     }
   });
   form.addEventListener('submit', event => event.preventDefault());
-  const renderQuoteSummary = () => {
+  const draft = form.querySelector('#draft');
+  const destination = whatsappLink.href.split('?')[0];
+  const syncMessage = () => {
+    whatsappLink.href = destination + '?text=' + encodeURIComponent(draft.value);
+  };
+  let edited = false;
+  draft.addEventListener('input', () => { edited = true; syncMessage(); });
+  const renderQuoteSummary = (preserveDraft = false) => {
     const service = form.querySelector('[name="service"]:checked');
     const label = en() ? service.dataset.labelEn : service.dataset.labelEs;
     const rate = Number(service.dataset.rate);
@@ -185,7 +192,11 @@
     form.querySelector('.estimate-disclaimer').hidden = !priced;
     const message = [t('Hola, ¿podéis valorar este trabajo?', 'Hello, could you quote for this work?'), summary,
       estimate && t('Orientación inicial: ', 'Starting estimate: ') + estimate].filter(Boolean).join('\n');
-    whatsappLink.href = 'https://wa.me/34613112148?text=' + encodeURIComponent(message);
+    if (!preserveDraft || !edited) {
+      draft.value = message;
+      edited = false;
+    }
+    syncMessage();
   };
 
   nextButton.addEventListener('click', () => {
@@ -224,7 +235,7 @@
 
   document.addEventListener('aravena:language-changed', () => {
     updateArea();
-    if (currentStep === 'result') renderQuoteSummary();
+    if (currentStep === 'result') renderQuoteSummary(true);
     else showStep(currentStep, { focus: false });
     updateGallery();
     if (lightbox?.open) lightbox.setAttribute('aria-label', copy[language()].lightbox);

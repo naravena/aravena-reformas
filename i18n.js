@@ -1189,6 +1189,183 @@
     });
   };
 
+  const interiorCopy = {
+  "Pintura en Málaga": "Painting in Málaga",
+  "¿Quieres quitar el gotelé o alisar las paredes?": "Would you like to remove gotelé or smooth your walls?",
+  "Envíanos fotografías de la superficie y cuéntanos qué acabado buscas.": "Send photos of the surface and tell us what finish you want.",
+  "Qué significa alisar una pared": "What wall smoothing involves",
+  "Alisar consiste en reducir el relieve y corregir irregularidades para dejar una base más lisa. Primero se comprueba la adherencia, el tipo de gotelé, las zonas dañadas y la profundidad del relieve.": "Smoothing reduces texture and levels uneven areas. First we check adhesion, the type and depth of the texture and any damage.",
+  "Gotelé, irregularidades y pequeñas reparaciones": "Gotelé, uneven surfaces and minor repairs",
+  "Proceso habitual": "Typical process",
+  "Revisar acabado existente, adherencia e irregularidades.": "Check the existing finish, adhesion and uneven areas.",
+  "Proteger la estancia y retirar partes sueltas cuando sea necesario.": "Protect the room and remove loose material where needed.",
+  "Aplicar materiales compatibles con el soporte.": "Apply products compatible with the surface.",
+  "Regularizar, dejar secar y lijar hasta conseguir el acabado previsto.": "Level, allow to dry and sand to the desired finish.",
+  "Preparar la superficie para la pintura final si forma parte del trabajo.": "Prepare for the final coat if painting is included.",
+  "¿Se puede quitar siempre el gotelé?": "Can gotelé always be removed?",
+  "La solución depende de la dureza del relieve, la pintura anterior y la estabilidad de las capas. Las manchas de humedad activa, desprendimientos extensos o grietas que evolucionan requieren estudiar su causa en lugar de ocultarlos con masilla.": "It depends on the hardness of the texture, previous paint and stability of the layers. Active damp, extensive flaking or growing cracks need investigation rather than covering with filler.",
+  "Qué influye en el precio": "What affects the price",
+  "Los metros cuadrados, la altura, el tipo de gotelé, el número de capas, las reparaciones y el acabado final cambian el presupuesto. Conviene aclarar si incluye protección, alisado, lijado, imprimación y pintura.": "Area, height, texture, number of coats, repairs and finish affect the quote. Check whether protection, smoothing, sanding, primer and painting are included.",
+  "Si quieres renovar el color después, consulta": "To change the colour afterwards, see",
+  "pintura interior en Málaga": "interior painting in Málaga",
+  ". Para daños localizados, revisa": ". For localised damage, see",
+  "reparación de paredes antes de pintar": "wall repairs before painting",
+  "Preguntas frecuentes": "Frequently asked questions",
+  "¿Hay que pintar después de alisar?": "Do I need to paint after smoothing?",
+  "La pared suele necesitar preparación final y un acabado compatible. Hay que concretar si la pintura está incluida en el presupuesto.": "Walls usually need final preparation and a compatible finish. Check whether painting is included in the quote.",
+  "¿El alisado soluciona cualquier grieta?": "Does smoothing fix every crack?",
+  "No. Las imperfecciones superficiales pueden tratarse, pero una grieta debe evaluarse antes de elegir solución.": "No. Surface defects can be treated, but cracks need assessment first.",
+  "¿Cuánto se tarda?": "How long does it take?",
+  "Depende de la superficie, las reparaciones y los tiempos de secado. La estimación se realiza tras valorar el trabajo.": "It depends on the area, repairs and drying times. We estimate the duration after assessing the work.",
+  "Inicio": "Home",
+  "Contacto": "Contact",
+  "info@aravenareformas.es": "info@aravenareformas.es",
+  "Consulta también nuestros": "Also explore our",
+  "trabajos de reformas de interiores": "interior renovation work",
+  "pintura": "painting",
+  "alisado de paredes": "wall smoothing",
+  "pladur en Málaga": "plasterboard in Málaga",
+  "Cuéntanos qué superficies quieres pintar y en qué estado se encuentran.": "Tell us which surfaces you want to paint and their condition.",
+  "Airless no repara grietas, agujeros, desconchados ni gotelé. Antes de pulverizar se revisa la superficie, se realizan las reparaciones acordadas y se protegen suelos, ventanas, muebles y elementos que no deben pintarse.": "Airless spraying does not fix cracks, holes, flaking or texture. Before spraying we check the surface, complete agreed repairs and protect floors, windows, furniture and other areas not being painted.",
+  "Consulta la guía de": "Read our guide to",
+  "preparación de paredes": "wall preparation",
+  "o el servicio de": "or see our",
+  "reparación superficial": "surface repair service",
+  "No hay un método mejor para cualquier trabajo. Airless puede ser práctico en superficies amplias; rodillo y brocha pueden encajar mejor en estancias reducidas, bordes y zonas con obstáculos. La decisión depende del soporte, el producto, la protección posible y el acabado.": "No single method suits every job. Airless can work well in large spaces, while rollers and brushes can be better for small rooms, edges and obstacles. The choice depends on the surface, product, protection and finish.",
+  "En techos altos o estancias diáfanas también se valoran el acceso, la protección y la ventilación. Consulta": "For high ceilings and open spaces, we also assess access, protection and ventilation. See",
+  "pintura de techos en Málaga": "ceiling painting in Málaga",
+  "Superficie, altura, estado del soporte, mobiliario, protección, producto y reparaciones previas influyen en el coste. Conviene distinguir la preparación de la mera aplicación de pintura.": "Area, height, condition, furniture, protection, products and repairs affect the cost. Preparation and paint application should be priced distinctly.",
+  "¿Airless garantiza un acabado perfecto?": "Does Airless guarantee a perfect finish?",
+  "No por sí solo. El soporte, la pintura, la boquilla, el ajuste y la técnica afectan al resultado.": "Not on its own. The surface, paint, nozzle, settings and technique all matter.",
+  "¿Puede eliminar el gotelé?": "Can it remove gotelé?",
+  "No. La pulverización aplica la pintura, pero no elimina el relieve. Si buscas una pared lisa, hay que valorar el": "No. Spraying adds paint but does not remove texture. For a smooth wall, consider",
+  "alisado": "wall smoothing",
+  "¿Se puede usar en una casa amueblada?": "Can it be used in a furnished home?",
+  "Depende de la distribución y del nivel de protección necesario, que debe valorarse antes de presupuestar.": "It depends on the layout and protection required, which we assess before quoting.",
+  "Pintura de viviendas en Málaga, con preparación y buenos acabados": "Home painting in Málaga with careful preparation and finishing",
+  "¿Quieres pintar un piso o una casa?": "Painting a flat or house?",
+  "Cuéntanos qué necesitas renovar y envíanos fotografías si las tienes.": "Tell us what you want to refresh and share photos if available.",
+  "Pedir presupuesto por WhatsApp": "Request a quote on WhatsApp",
+  "Qué trabajos de pintura realizamos": "Painting services",
+  "Por qué importa preparar la superficie": "Why surface preparation matters",
+  "La limpieza, la adherencia de la pintura existente, el tratamiento de imperfecciones y la compatibilidad de productos influyen en el resultado. Antes de pintar revisamos agujeros, desconchados, marcas, pequeños defectos y zonas que necesitan una preparación distinta.": "Cleaning, adhesion, repairs and product compatibility affect the finish. Before painting we check for holes, flaking, marks, minor defects and areas needing special preparation.",
+  "Si hay gotelé o irregularidades extendidas, puede ser necesario valorar": "For textured or extensively uneven walls, consider",
+  "alisado de paredes y eliminación de gotelé": "wall smoothing and gotelé removal",
+  ". Para defectos puntuales, consulta": ". For smaller defects, see",
+  "cómo preparar las paredes antes de pintar": "how to prepare walls before painting",
+  "Cómo organizamos el trabajo": "How we organise the work",
+  "1. Valoración": "1. Assessment",
+  "Revisamos superficies, estado, mobiliario y acabado deseado.": "We review the surfaces, their condition, furniture and desired finish.",
+  "2. Protección": "2. Protection",
+  "Protegemos suelos, muebles y elementos que no deben recibir pintura.": "We protect floors, furniture and areas not being painted.",
+  "3. Preparación y aplicación": "3. Preparation and application",
+  "Realizamos las reparaciones acordadas y aplicamos el sistema adecuado.": "We complete agreed repairs and apply a suitable paint system.",
+  "4. Revisión": "4. Final check",
+  "Comprobamos cobertura, encuentros, remates y limpieza final.": "We check coverage, edges, details and clean-up.",
+  "¿Cuándo conviene usar Airless?": "When is Airless suitable?",
+  "La pulverización Airless puede resultar útil en superficies amplias y despejadas, pero no es la mejor opción en todos los espacios. Valoramos cada caso. Más información en": "Airless spraying can work well on large, clear surfaces, but not in every space. We assess each case. Learn about",
+  "pintura Airless en Málaga": "Airless painting in Málaga",
+  "Cuánto cuesta pintar una vivienda en Málaga": "How much does it cost to paint a home in Málaga?",
+  "Influyen la superficie real que se pinta, el estado de las paredes, la altura, el mobiliario, el cambio de color, los materiales y las reparaciones. Un precio por metro cuadrado sin indicar qué incluye puede resultar engañoso; por eso conviene concretar alcance y preparación.": "The actual area painted, wall condition, height, furniture, colour change, materials and repairs all matter. A price per square metre can be misleading without a clear scope and preparation details.",
+  "Consulta nuestra guía sobre": "Read our guide to",
+  "cuánto cuesta pintar un piso en Málaga": "the cost of painting a flat in Málaga",
+  "y los factores que debe aclarar el presupuesto.": "and what the quote should specify.",
+  "¿Se puede pintar una vivienda amueblada?": "Can you paint a furnished home?",
+  "Depende de la distribución y de los muebles. Antes de presupuestar se acuerda qué se puede mover, qué hay que proteger y si conviene despejar alguna estancia.": "It depends on the layout and furniture. Before quoting we agree what can be moved, what needs protection and whether rooms should be cleared.",
+  "¿Hay que reparar las paredes primero?": "Do walls need repairing first?",
+  "No siempre. Los agujeros, desconchados y diferencias de textura pueden notarse después de pintar. Se valora qué reparaciones son necesarias y cuáles quedan incluidas.": "Not always. Holes, flaking and differences in texture may show through paint. We assess which repairs are necessary and included.",
+  "¿Qué pintura conviene elegir?": "Which paint should I choose?",
+  "Depende del soporte, del uso de la estancia, de la limpieza prevista y del acabado buscado. Consulta la guía de": "It depends on the surface, room use, cleaning requirements and desired finish. See our guide to",
+  "tipos de pintura para paredes y techos": "paint types for walls and ceilings",
+  "¿Cómo pido presupuesto?": "How do I request a quote?",
+  "Escríbenos, describe la vivienda y envía fotografías si puedes. La valoración definitiva depende del alcance y del estado real de la superficie.": "Contact us with a description and photos if possible. The final assessment depends on the scope and actual surface condition.",
+  "También puedes consultar": "You can also explore",
+  "reformas interiores": "interior renovations",
+  "y nuestra": "and our",
+  "guía de pintura y materiales": "painting and materials guide",
+  "Solicita una valoración": "Request an assessment",
+  "Indícanos qué quieres pintar, la zona de Málaga y si las paredes necesitan reparación previa.": "Tell us what needs painting, where in Málaga and whether the walls need repairs.",
+  "Hablar por WhatsApp": "Chat on WhatsApp",
+  "Reformas interiores": "Interior renovations",
+  "¿Estás valorando un trabajo de pladur?": "Considering plasterboard work?",
+  "Cuéntanos qué quieres modificar y envíanos fotografías y medidas aproximadas si las tienes.": "Tell us what you want to change and share photos and approximate measurements if available.",
+  "Qué trabajos se pueden valorar": "Work we can assess",
+  "Elegir placas y sistemas": "Choosing boards and systems",
+  "No todas las placas son iguales ni una placa, por sí sola, garantiza aislamiento acústico, térmico o resistencia al fuego. La selección depende del conjunto y de las especificaciones técnicas. Consulta": "Boards vary, and no board alone guarantees sound insulation, thermal performance or fire resistance. Selection depends on the complete system and technical specifications. See",
+  "tipos de placas de pladur y sus usos": "types of plasterboard and their uses",
+  "Fases habituales de una instalación": "Typical installation stages",
+  "Definir el objetivo: división, techo o trasdosado.": "Define the goal: partition, ceiling or lining.",
+  "Medir y revisar soporte, altura, encuentros y accesos.": "Measure and check the surface, height, junctions and access.",
+  "Elegir estructura, placas y tratamiento según las condiciones del proyecto.": "Choose framing, boards and treatment to suit the project.",
+  "Montar el sistema y tratar juntas y remates.": "Install the system and finish joints and edges.",
+  "Preparar y pintar la superficie si ese acabado forma parte del alcance.": "Prepare and paint if included in the scope.",
+  "Pladur y pintura": "Plasterboard and painting",
+  "Después del montaje puede ser necesario tratar juntas, preparar el soporte y aplicar imprimación antes de pintar. Consulta": "After installation, joints and surfaces may need preparation and primer before painting. See",
+  "pintura interior": "interior painting",
+  "preparación de superficies": "surface preparation",
+  "Qué influye en el presupuesto": "What affects the quote",
+  "Influyen el tipo de solución, los metros, la altura, las placas y estructuras necesarias, los encuentros y el acabado. Las instalaciones, registros o pintura final deben quedar especificados claramente.": "The system, area, height, boards, framing, junctions and finish all matter. Services, access panels and final painting should be specified clearly.",
+  "¿Una placa resistente a la humedad es impermeable?": "Is moisture-resistant plasterboard waterproof?",
+  "No necesariamente. El sistema y sus acabados deben adaptarse a la exposición real al agua y seguir las indicaciones del fabricante.": "Not necessarily. The system and finish must suit the actual water exposure and follow manufacturer guidance.",
+  "¿La pintura está incluida?": "Is painting included?",
+  "Solo si se especifica en el presupuesto. Conviene separar instalación, juntas, preparación y pintura final.": "Only when specified in the quote. Installation, jointing, preparation and final painting should be itemised.",
+  "¿Quieres renovar una vivienda o una estancia?": "Renovating a home or room?",
+  "Describe qué quieres cambiar y envíanos fotografías si puedes.": "Tell us what you want to change and send photos if possible.",
+  "Qué trabajos interiores se pueden combinar": "Interior work that can be combined",
+  "Ejemplos de renovación parcial": "Examples of partial renovations",
+  "Un proyecto puede centrarse en pintar después de reparar paredes, retirar gotelé, renovar puertas o muebles de cocina, o instalar un elemento de pladur y terminarlo con pintura. Estas tareas pueden valorarse por separado o como parte de un plan común.": "A project might involve painting after wall repairs, removing gotelé, refreshing doors or kitchen cabinets, or installing and painting plasterboard. These tasks can be priced separately or together.",
+  "Las instalaciones u otras especialidades que no estén expresamente incluidas deben definirse y presupuestarse aparte. No se presupone que toda reforma incluya electricidad, fontanería, impermeabilización o trabajos estructurales.": "Any trades not expressly included must be defined and priced separately. Electrical work, plumbing, waterproofing and structural work are not automatically included.",
+  "Fases de trabajo": "Work stages",
+  "Valorar estado, superficies, accesos y objetivo de la renovación.": "Assess condition, surfaces, access and renovation goals.",
+  "Definir tareas, materiales, acabados y exclusiones.": "Define tasks, materials, finishes and exclusions.",
+  "Ordenar las fases para no rehacer trabajos ya terminados.": "Sequence the work to avoid redoing completed tasks.",
+  "Ejecutar el alcance acordado y revisar remates.": "Complete the agreed work and check the finish.",
+  "Materiales y acabados": "Materials and finishes",
+  "La selección depende del soporte y del uso de cada estancia. Consulta la guía de": "Selection depends on the surface and use of each room. See our guide to",
+  "tipos de pintura": "paint types",
+  "y la información sobre": "and information about",
+  "placas de pladur": "plasterboard",
+  "Cómo se calcula el presupuesto": "How the quote is calculated",
+  "Influyen superficie, estado previo, materiales, número de tareas, preparación y remates. Para comparar propuestas, revisa qué incluye cada presupuesto y qué trabajos complementarios quedan fuera.": "Area, initial condition, materials, tasks, preparation and finishing affect costs. Compare what each quote includes and which additional tasks are excluded.",
+  "Proyectos": "Projects",
+  "Plantilla": "Template",
+  "Plantilla · No publicar todavía": "Template · Not ready for publication",
+  "[Tipo de trabajo] en [Localidad]": "[Type of work] in [Location]",
+  "[Resumen real del proyecto en 2–3 frases. Explica el problema o necesidad y qué intervención se realizó.]": "[Summarise the actual project in 2–3 sentences. Explain the problem and the work carried out.]",
+  "Plantilla interna.": "Internal template.",
+  "Esta página sirve como modelo para futuros proyectos. Sustituye todos los textos entre corchetes por información real y elimina esta nota antes de publicar.": "Use this page for future projects. Replace bracketed text with real information and remove this note before publishing.",
+  "El proyecto": "The project",
+  "[Explica qué necesitaba el cliente y cuál era el objetivo. No incluyas datos personales.]": "[Explain the customer’s need and objective. Do not include personal data.]",
+  "Trabajos realizados": "Completed work",
+  "[Trabajo 1]": "[Task 1]",
+  "[Qué se hizo y, si aporta valor, cómo se preparó.]": "[What was done and any relevant preparation.]",
+  "[Trabajo 2]": "[Task 2]",
+  "[Qué se hizo y qué superficie o estancia afectó.]": "[What was done and which surface or room was involved.]",
+  "[Trabajo 3]": "[Task 3]",
+  "[Qué se hizo y qué resultado buscaba.]": "[What was done and the intended result.]",
+  "[Trabajo 4]": "[Task 4]",
+  "[Solo si aplica.]": "[Only if applicable.]",
+  "Proceso": "Process",
+  "[Describe de forma breve las fases reales: preparación, ejecución, acabado y revisión.]": "[Briefly describe the actual stages: preparation, work, finishing and checks.]",
+  "Resultado": "Result",
+  "[Describe únicamente el resultado que puedas demostrar con fotografías o con información real del trabajo.]": "[Describe only results supported by photographs or real project information.]",
+  "Galería": "Gallery",
+  "[Añadir fotografías propias del proyecto. Usar nombres descriptivos de archivo y textos ALT específicos. No usar imágenes de stock como si fueran trabajos realizados.]": "[Add original project photos with descriptive filenames and specific alt text. Do not present stock images as completed work.]",
+  "Ficha del proyecto": "Project details",
+  "Servicio:": "Service:",
+  "[Pintura / Reforma / Alisado / Pladur / otro]": "[Painting / Renovation / Smoothing / Plasterboard / Other]",
+  "Localidad:": "Location:",
+  "[Localidad real]": "[Actual location]",
+  "Tipo de espacio:": "Type of space:",
+  "[Vivienda / local / estancia / otro]": "[Home / commercial premises / room / other]",
+  "Alcance:": "Scope:",
+  "[Descripción breve]": "[Short description]",
+  "Fecha:": "Date:",
+  "[Mes y año, si procede]": "[Month and year, if applicable]",
+  "¿Tienes un proyecto parecido?": "Planning a similar project?",
+  "Cuéntanos qué necesitas y valoraremos el trabajo.": "Tell us what you need and we will assess the work.",
+  "Solicitar presupuesto": "Request a quote"
+};
   const serviceTextEn = {
     'Puertas y marcos': 'Doors and frames',
     'Muebles de cocina': 'Kitchen cabinets',
@@ -1291,8 +1468,6 @@
       setText('#mainNav [data-nav="guides"]', t.guides);
       setText('#mainNav [data-nav="process"]', t.process);
       setText('#mainNav [data-nav="contact"]', t.contact);
-      setText('.menu', t.menu);
-      setAttr('.menu', 'aria-label', t.menuOpen);
       setText('.nav-cta', t.quote);
       setAttr('.brand-mark', 'alt', T[lang].home.logoAlt);
     } else if (body.classList.contains('page-service') || body.classList.contains('page-contact') || body.classList.contains('page-projects')) {
@@ -1425,7 +1600,7 @@
           if (element && value) dictionary[element.textContent.trim()] = value;
         });
       }
-      serviceDictionaries.set(id, { ...dictionary, ...serviceTextEn });
+      serviceDictionaries.set(id, { ...interiorCopy, ...dictionary, ...serviceTextEn });
     }
     translateTextNodes(document.querySelector('main'), serviceDictionaries.get(id), lang);
   };
@@ -1513,7 +1688,16 @@
     else if (body.classList.contains('page-projects')) applyProjects(lang);
     else if (body.classList.contains('page-privacy')) applyPrivacy(lang);
 
+    if (body.classList.contains('page-template')) {
+      translateTextNodes(document.querySelector('main'), interiorCopy, lang);
+    }
+    if (body.classList.contains('page-contact')) translateTextNodes(document.querySelector('.box + p'), interiorCopy, lang);
+    if (body.matches('.page-projects,.page-contact')) translateTextNodes(document.querySelector('.breadcrumbs'), interiorCopy, lang);
     applyMeta(lang);
+    if (lang === 'en' && body.classList.contains('page-template')) {
+      document.title = '[Type of work] in [Location] | Aravena Reformas';
+      setMeta('meta[name="description"]', '[Short project description: work, location and space.]');
+    }
     applyNewPage(lang);
     applyInlineCopy(lang);
     updateWhatsAppLinks(lang);
@@ -1526,13 +1710,7 @@
   };
 
 
-  document.addEventListener('click', (event) => {
-    if (!event.target.closest('.menu')) return;
-    const lang = safeGetLanguage();
-    const t = T[lang].common;
-    setText('.menu', t.menu);
-    setAttr('.menu', 'aria-label', document.querySelector('.menu')?.getAttribute('aria-expanded') === 'true' ? t.menuClose : t.menuOpen);
-  });
+
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init, { once: true });

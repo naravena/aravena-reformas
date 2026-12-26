@@ -21,3 +21,13 @@ test('filter, enlarge and move between real photos',async({page})=>{
  await page.keyboard.press('Escape');
  await expect(page.locator('dialog')).not.toBeVisible();
 });
+test('English process copy and editable WhatsApp draft', async ({page})=>{
+ await page.goto('/alisado-paredes-malaga/');
+ await page.locator('[data-language=en]').click();
+ await expect(page.getByText('Typical process',{exact:true})).toBeVisible();
+ await page.goto('/#presupuesto');
+ await page.check('[name=service][value=white]');
+ for(let step=0;step<3;step++) await page.locator('[data-wizard-next]').click();
+ await page.locator('#draft').fill('Kitchen & living room');
+ await expect(page.locator('[data-quote-message]')).toHaveAttribute('href',/Kitchen%20%26%20living%20room/);
+});

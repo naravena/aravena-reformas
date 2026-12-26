@@ -33,8 +33,8 @@
 
     document.querySelectorAll('.theme-toggle').forEach((button) => {
       button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      button.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-      button.title = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+      button.setAttribute('aria-label', document.documentElement.lang === 'en' ? (isDark ? 'Switch to light mode' : 'Switch to dark mode') : (isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'));
+      button.title = document.documentElement.lang === 'en' ? (isDark ? 'Switch to light mode' : 'Switch to dark mode') : (isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
       button.innerHTML = isDark
         ? '<span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Claro</span>'
         : '<span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Oscuro</span>';
