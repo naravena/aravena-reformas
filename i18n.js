@@ -1266,7 +1266,10 @@
   };
 
   const updateWhatsAppLinks = (lang) => {
-    const text = T[lang].common.quoteWhatsApp;
+    const topic = document.body.dataset[lang === 'en' ? 'topicEn' : 'topicEs'];
+    const text = !topic ? T[lang].common.quoteWhatsApp : lang === 'en'
+      ? 'Hello, could I get a quote for ' + topic.toLowerCase() + ' in Málaga?'
+      : 'Hola, me gustaría solicitar presupuesto para ' + topic.toLowerCase() + ' en Málaga.';
     document.querySelectorAll('a[href*="wa.me/"]:not([data-quote-message])').forEach((link) => {
       const url = new URL(link.href);
       url.searchParams.set('text', text);

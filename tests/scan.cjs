@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),fs=require('fs');
 const out='qa/'+process.argv[2];fs.mkdirSync(out,{recursive:true});
-const routes=['/','/privacidad.html',...fs.readdirSync('.').filter(d=>d!=='playwright-report'&&fs.existsSync(d+'/index.html')).map(d=>'/'+d+'/')];
+const routes=['/','/proyectos/plantilla/','/privacidad.html',...fs.readdirSync('.').filter(d=>d!=='playwright-report'&&fs.existsSync(d+'/index.html')).map(d=>'/'+d+'/')];
 (async()=>{
 const browser=await chromium.launch();
 const errors=[], links=[], ids={};
@@ -25,4 +25,5 @@ return [from,to,label,ok?'OK':'ERROR',ok?'Conservar':'Corregir'].join('\t')});
 fs.writeFileSync(out+'/routes.tsv',['Origen\tDestino\tFunción\tEstado\tAcción',...rows].join('\n'));
 console.log(rows.length,errors);process.exitCode=errors.length?1:0;
 })();
+
 

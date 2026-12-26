@@ -43,24 +43,29 @@
 </head>
 <body class="page-home">
 <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
-<header class="home-header">
-  <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Aravena Reformas y Pintura" data-aria-label-en="Aravena Reformas and Painting">
-      <img class="brand-mark" src="/assets/icon/logo-icon-light.svg" alt="Aravena Reformas y Pintura" data-alt-en="Aravena Reformas and Painting" width="44" height="44">
-      <span class="brand-name">Aravena<span>Reformas y pintura</span></span>
-    </a>
-    <button class="menu" id="menuBtn" aria-label="Abrir menú de navegación" data-aria-label-en="Open navigation menu" type="button" aria-expanded="false" aria-controls="mainNav" data-copy-en="Menu">Menú</button>
-    <nav id="mainNav" aria-label="Navegación principal" data-aria-label-en="Main navigation">
-      <a href="#servicios" data-nav="services">Servicios</a>
-      <a href="#proyectos" data-nav="projects">Proyectos</a>
-      <a href="/pintura-malaga/" data-nav="painting">Pintura</a>
-      <a href="#preguntas" data-nav="faq" data-copy-en="Questions">Preguntas</a>
-      <a href="#contacto" data-nav="contact">Contacto</a>
-    </nav>
-    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a modo oscuro" data-aria-label-en="Switch to dark mode" title="Cambiar a modo oscuro"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Oscuro</span></button>
-    <a class="nav-cta" href="#presupuesto">Pedir presupuesto</a>
-  </div>
-</header>
+<header class="mast"><div class="wrap">
+ <button id="menuBtn" aria-controls="navigation" aria-expanded="false" data-copy-en="Menu">Menú</button>
+ <nav id="navigation" aria-label="Principal" data-aria-label-en="Main">
+ <div id="mainNav"><a href="/" data-copy-en="Home" aria-current="page">Inicio</a>
+<div class="disclosure"><a href="/#servicios" data-copy-en="Services" data-nav="services">Servicios</a><button id="serviceToggle" aria-expanded="false" aria-controls="catalog" aria-label="Ver servicios" data-aria-label-en="Show services">⌄</button></div>
+<a href="/proyectos/" data-copy-en="Projects" data-nav="projects">Trabajos realizados</a>
+<a href="/cuanto-cuesta-pintar-piso-malaga/" data-copy-en="Prices">Precios</a>
+<a href="/guias-pintura-reformas-malaga/" data-copy-en="Guides">Guías</a>
+<a href="/contacto/" data-copy-en="Contact" data-nav="contact">Contacto</a></div>
+ <div id="catalog"><div><strong data-copy-en="Painting">Pintura</strong><a href="/pintura-malaga/" data-copy-en="Home painting">Pintura de viviendas</a>
+<a href="/pintura-airless-malaga/" data-copy-en="Airless painting">Pintura Airless</a>
+<a href="/pintar-techos-malaga/" data-copy-en="Ceiling painting">Pintura de techos</a>
+<a href="/pintar-puertas-malaga/" data-copy-en="Door painting">Pintura de puertas</a>
+<a href="/pintar-muebles-cocina-malaga/" data-copy-en="Kitchen cabinet painting">Muebles de cocina</a></div>
+<div><strong data-copy-en="Preparation">Preparación</strong><a href="/alisado-paredes-malaga/" data-copy-en="Wall smoothing and gotelé removal">Alisado y eliminación de gotelé</a>
+<a href="/reparacion-paredes-malaga/" data-copy-en="Wall and ceiling repairs">Reparación de paredes y techos</a></div>
+<div><strong data-copy-en="Renovations">Reformas</strong><a href="/reformas-malaga/" data-copy-en="Interior renovations">Reformas interiores</a>
+<a href="/pladur-malaga/" data-copy-en="Plasterboard">Pladur</a>
+<a href="/tabiques-pladur-malaga/" data-copy-en="Partitions">Tabiques</a>
+<a href="/falsos-techos-pladur-malaga/" data-copy-en="Suspended ceilings">Falsos techos</a></div></div><a class="estimate" href="/#presupuesto" data-copy-en="Get a quote">Presupuesto</a></nav>
+ <button class="theme-toggle" aria-label="Tema">☾</button>
+ <a class="brand" href="/"><span class="brand-name">Aravena<span>Reformas y pintura</span></span><img class="brand-mark" src="/assets/icon/logo-icon-light.svg" width="44" height="44" alt="Aravena Reformas"></a>
+ </div></header>
 
 <main id="main-content" tabindex="-1">
   <section class="hero home-section" aria-labelledby="hero-title">
@@ -100,12 +105,12 @@
         <p data-copy-en="From a fresh coat to full surface preparation, we help you choose the right work for your home.">Desde renovar la pintura hasta preparar cada superficie: te ayudamos a elegir el trabajo adecuado para tu vivienda.</p>
       </div>
       <div class="service-grid">
-        <article class="service"><span class="service-num">01</span><h3><a href="/pintura-malaga/">Pintura de viviendas en Málaga</a></h3><p data-copy-en="Interior walls and ceilings, prepared and finished with care.">Paredes y techos interiores, preparados y acabados con cuidado.</p><a class="service-more" href="/pintura-malaga/" aria-label="Ver servicio de pintura interior" data-aria-label-en="View interior painting service">Ver servicio <span aria-hidden="true">↗</span></a></article>
-        <article class="service"><span class="service-num">02</span><h3><a href="/alisado-paredes-malaga/">Alisado y eliminación de gotelé</a></h3><p data-copy-en="Smoother walls, with the right preparation before painting.">Paredes más lisas, con la preparación adecuada antes de pintar.</p><a class="service-more" href="/alisado-paredes-malaga/" aria-label="Ver servicio de alisado de paredes" data-aria-label-en="View wall smoothing service">Ver servicio <span aria-hidden="true">↗</span></a></article>
-        <article class="service"><span class="service-num">03</span><h3><a href="/reparacion-paredes-malaga/">Reparación de paredes y techos</a></h3><p data-copy-en="Local repairs, sanding and preparation for a clean finish.">Pequeñas reparaciones, lijado y preparación para un acabado limpio.</p><a class="service-more" href="/reparacion-paredes-malaga/" aria-label="Ver servicio de reparación de paredes" data-aria-label-en="View wall repair service">Ver servicio <span aria-hidden="true">↗</span></a></article>
-        <article class="service"><span class="service-num">04</span><h3><a href="/pintura-airless-malaga/">Pintura Airless en Málaga</a></h3><p data-copy-en="Spray application for larger, suitable and well-protected spaces.">Aplicación por pulverización para superficies amplias y bien protegidas.</p><a class="service-more" href="/pintura-airless-malaga/" aria-label="Ver servicio de pintura Airless" data-aria-label-en="View airless painting service">Ver servicio <span aria-hidden="true">↗</span></a></article>
-        <article class="service"><span class="service-num">05</span><h3><a href="/pladur-malaga/">Pladur para interiores</a></h3><p data-copy-en="Partitions and ceilings tailored to the space and the project.">Tabiques y techos adaptados al espacio y a cada proyecto.</p><a class="service-more" href="/pladur-malaga/" aria-label="Ver servicios de pladur" data-aria-label-en="View plasterboard service">Ver servicio <span aria-hidden="true">↗</span></a></article>
-        <article class="service"><span class="service-num">06</span><h3><a href="/reformas-malaga/">Reformas interiores parciales</a></h3><p data-copy-en="Coordinated painting, surfaces, plasterboard and finishing work.">Pintura, superficies, pladur y acabados, coordinados en un mismo proyecto.</p><a class="service-more" href="/reformas-malaga/" aria-label="Ver servicio de reformas interiores" data-aria-label-en="View interior renovation service">Ver servicio <span aria-hidden="true">↗</span></a></article>
+        <article class="service"><span class="service-num">01</span><h3><a href="/pintura-malaga/">Pintura de viviendas en Málaga</a></h3><p>Paredes y techos interiores, preparados y acabados con cuidado.</p></article>
+        <article class="service"><span class="service-num">02</span><h3><a href="/alisado-paredes-malaga/">Alisado y eliminación de gotelé</a></h3><p>Paredes más lisas, con la preparación adecuada antes de pintar.</p></article>
+        <article class="service"><span class="service-num">03</span><h3><a href="/reparacion-paredes-malaga/">Reparación de paredes y techos</a></h3><p>Pequeñas reparaciones, lijado y preparación para un acabado limpio.</p></article>
+        <article class="service"><span class="service-num">04</span><h3><a href="/pintura-airless-malaga/">Pintura Airless en Málaga</a></h3><p>Aplicación por pulverización para superficies amplias y bien protegidas.</p></article>
+        <article class="service"><span class="service-num">05</span><h3><a href="/pladur-malaga/">Pladur para interiores</a></h3><p>Tabiques y techos adaptados al espacio y a cada proyecto.</p></article>
+        <article class="service"><span class="service-num">06</span><h3><a href="/reformas-malaga/">Reformas interiores parciales</a></h3><p>Pintura, superficies, pladur y acabados, coordinados en un mismo proyecto.</p></article>
       </div>
     </div>
   </section>
@@ -236,29 +241,21 @@
   </section>
 </main>
 
-<dialog class="project-lightbox" aria-label="Fotografía del proyecto" data-aria-label-en="Expanded project photograph"><form method="dialog"><button class="lightbox-close" type="submit" aria-label="Cerrar fotografía" data-aria-label-en="Close photograph">×</button></form><img src="" alt=""><p></p></dialog>
-<footer class="home-footer"><div class="wrap footer"><div>© 2026 Aravena Reformas · Málaga</div><div><a href="/proyectos/" data-copy-en="Projects">Proyectos</a> · <a href="/privacidad.html" data-copy-en="Privacy policy">Política de privacidad</a> · <a href="/contacto/" data-copy-en="Contact">Contacto</a></div></div></footer>
-<div class="mobile-quote-bar"><a href="tel:+34613112148" data-copy-en="Call">Llamar</a><a class="" href="https://wa.me/34613112148" target="_blank" rel="noopener" data-copy-en="WhatsApp">WhatsApp</a></div>
-
-<script>
-  const menuBtn = document.getElementById('menuBtn');
-  const nav = document.getElementById('mainNav');
-  const navLinks = nav.querySelectorAll('a');
-  const setMenuState = (open, returnFocus = false) => {
-    const labels = document.documentElement.lang === 'en'
-      ? { open: 'Close navigation menu', closed: 'Open navigation menu' }
-      : { open: 'Cerrar menú de navegación', closed: 'Abrir menú de navegación' };
-    nav.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? labels.open : labels.closed);
-    if (open) navLinks[0]?.focus();
-    else if (returnFocus) menuBtn.focus();
-  };
-  menuBtn.addEventListener('click', () => setMenuState(!nav.classList.contains('open')));
-  navLinks.forEach((link) => link.addEventListener('click', () => setMenuState(false)));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) setMenuState(false, true);
-  });
-</script>
+<dialog class="project-lightbox" aria-label="Fotografía del proyecto" data-aria-label-en="Expanded project photograph"><form method="dialog"><button class="lightbox-close" type="submit" aria-label="Cerrar fotografía" data-aria-label-en="Close photograph">×</button></form><img alt=""><p></p></dialog>
+<footer class="end"><div class="wrap">
+ <div><strong data-copy-en="Painting">Pintura</strong><a href="/pintura-malaga/" data-copy-en="Home painting">Pintura de viviendas</a>
+<a href="/pintura-airless-malaga/" data-copy-en="Airless painting">Pintura Airless</a>
+<a href="/pintar-techos-malaga/" data-copy-en="Ceiling painting">Pintura de techos</a>
+<a href="/pintar-puertas-malaga/" data-copy-en="Door painting">Pintura de puertas</a>
+<a href="/pintar-muebles-cocina-malaga/" data-copy-en="Kitchen cabinet painting">Muebles de cocina</a></div>
+<div><strong data-copy-en="Preparation">Preparación</strong><a href="/alisado-paredes-malaga/" data-copy-en="Wall smoothing and gotelé removal">Alisado y eliminación de gotelé</a>
+<a href="/reparacion-paredes-malaga/" data-copy-en="Wall and ceiling repairs">Reparación de paredes y techos</a></div>
+<div><strong data-copy-en="Renovations">Reformas</strong><a href="/reformas-malaga/" data-copy-en="Interior renovations">Reformas interiores</a>
+<a href="/pladur-malaga/" data-copy-en="Plasterboard">Pladur</a>
+<a href="/tabiques-pladur-malaga/" data-copy-en="Partitions">Tabiques</a>
+<a href="/falsos-techos-pladur-malaga/" data-copy-en="Suspended ceilings">Falsos techos</a></div><div><strong>Aravena Reformas</strong><a href="/proyectos/" data-copy-en="Projects" data-nav="projects">Trabajos realizados</a><a href="/cuanto-cuesta-pintar-piso-malaga/" data-copy-en="Prices">Precios</a><a href="/guias-pintura-reformas-malaga/" data-copy-en="Guides">Guías</a><a href="/contacto/" data-copy-en="Contact" data-nav="contact">Contacto</a><a href="/privacidad.html" data-copy-en="Privacy">Privacidad</a></div>
+ </div><small>© 2026 Aravena Reformas · Málaga</small></footer>
+ <div class="mobile-quote-bar"><a href="tel:+34613112148" data-copy-en="Call">Llamar</a><a href="https://wa.me/34613112148" target="_blank" rel="noopener">WhatsApp</a></div>
+ <script src="/assets/site.js" defer></script>
 </body>
 </html>
