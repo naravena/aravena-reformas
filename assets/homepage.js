@@ -51,19 +51,44 @@
     });
   });
 
+  const projectFilters = document.querySelectorAll('[data-project]');
+  projectFilters.forEach(filter => filter.onclick = () => {
+    projectFilters.forEach(button => button.setAttribute('aria-pressed', button === filter));
+    document.querySelectorAll('.work-project').forEach(section => {
+      section.hidden = Boolean(filter.dataset.project && section.id !== filter.dataset.project);
+    });
+  });
   if (lightbox) {
+    let current, start;
+    const move = delta => {
+      const items = [...galleryItems].filter(item => !item.closest('[hidden]'));
+      const index = (items.indexOf(current) + delta + items.length) % items.length;
+      if (items[index]) display(items[index]);
+    };
+    lightbox.querySelectorAll('[data-move]').forEach(button => {
+      button.onclick = () => move(Number(button.dataset.move));
+    });
+    lightbox.onkeydown = event => {
+      if(event.key === 'ArrowLeft') move(-1);
+      if(event.key === 'ArrowRight') move(1);
+    };
+    lightbox.ontouchstart = event => {start = event.touches[0].clientX};
+    lightbox.ontouchend = event => {
+      const distance = start - event.changedTouches[0].clientX;
+      if(Math.abs(distance) > 48) move(Math.sign(distance));
+    };
     const image = lightbox.querySelector('img');
     const caption = lightbox.querySelector('p');
-    galleryItems.forEach((item) => {
-      item.addEventListener('click', () => {
+    function display(item) {
+        current = item;
         const thumbnail = item.querySelector('img');
         image.src = item.dataset.fullImage;
         image.alt = thumbnail.alt;
         caption.textContent = item.querySelector('.project-caption > span')?.textContent.trim() || thumbnail.alt;
         lightbox.setAttribute('aria-label', copy[language()].lightbox);
-        lightbox.showModal();
-      });
-    });
+        if (!lightbox.open) lightbox.showModal();
+    }
+    galleryItems.forEach(item => item.onclick = () => display(item));
     lightbox.addEventListener('click', (event) => {
       if (event.target === lightbox) lightbox.close();
     });

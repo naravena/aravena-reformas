@@ -99,7 +99,7 @@
   }
 }
   </script>
-</head>
+<script defer src="/assets/homepage.js"></script></head>
 <body class="page-projects">
 <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 <header class="mast"><div class="wrap">
@@ -132,7 +132,14 @@
     <h1 data-gallery-key="pageTitle">Trabajos reales de pintura y reformas en Málaga</h1>
     <p class="lead" data-gallery-key="intro">Una selección de fotografías de trabajos realizados por Aravena Reformas: protección de espacios, preparación de superficies, pintura y reparación. Cada imagen describe lo que muestra, sin presentar como comparativas trabajos cuya cronología no está verificada.</p>
     <p class="work-gallery-notice" data-gallery-key="galleryNote">Trabajos documentados con fotografías reales. Las imágenes editadas se han optimizado para su visualización; no se utilizan como prueba técnica de un acabado o de la causa de daños.</p>
-    <section class="work-project" id="pintura-interiores" aria-labelledby="pintura-interiores-title">
+    <div class="filters">
+<button data-project="" aria-pressed="true" data-copy-en="All">Todos</button>
+<button data-project="pintura-interiores" aria-pressed="false" data-copy-en="Painting">Pintura</button>
+<button data-project="reparacion-techos" aria-pressed="false" data-copy-en="Repairs">Reparaciones</button>
+<button data-project="preparacion-superficies" aria-pressed="false" data-copy-en="Preparation">Preparación</button>
+<button data-project="pintura-escaleras" aria-pressed="false" data-copy-en="Stairs">Escaleras</button>
+</div>
+<section class="work-project" id="pintura-interiores" aria-labelledby="pintura-interiores-title">
         <div class="work-project__heading">
           <p class="work-project__label" data-gallery-key="pintura-interioresTag">Pintura de interiores</p>
           <h2 id="pintura-interiores-title" data-gallery-key="pintura-interioresTitle">Pintura de paredes y techos interiores</h2>
@@ -140,10 +147,10 @@
         </div>
         <div class="work-gallery" aria-label="Fotografías: Pintura de paredes y techos interiores">
           <figure class="work-photo">
-            <img src="/assets/proyectos/pintura-techo-en-proceso.webp" alt="Aplicación de pintura con rodillo en un techo interior" data-gallery-alt="pintura-interiores-alt-1" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/pintura-techo-en-proceso.webp"><img src="/assets/proyectos/pintura-techo-en-proceso.webp" alt="Aplicación de pintura con rodillo en un techo interior" data-gallery-alt="pintura-interiores-alt-1" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="pintura-interiores-cap-1">Aplicación con rodillo en una estancia interior.</figcaption>
           </figure><figure class="work-photo">
-            <img src="/assets/proyectos/pintura-habitacion-acabado.webp" alt="Habitación con techo y paredes blancas pintadas, y ventana interior" data-gallery-alt="pintura-interiores-alt-2" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/pintura-habitacion-acabado.webp"><img src="/assets/proyectos/pintura-habitacion-acabado.webp" alt="Habitación con techo y paredes blancas pintadas, y ventana interior" data-gallery-alt="pintura-interiores-alt-2" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="pintura-interiores-cap-2">Vista de paredes y techo pintados.</figcaption>
           </figure>
         </div>
@@ -156,10 +163,10 @@
         </div>
         <div class="work-gallery" aria-label="Fotografías: Reparación y preparación de techos deteriorados">
           <figure class="work-photo">
-            <img src="/assets/proyectos/techo-cocina-antes-de-reparar.webp" alt="Techo de cocina con pintura desconchada y zonas deterioradas" data-gallery-alt="reparacion-techos-alt-1" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/techo-cocina-antes-de-reparar.webp"><img src="/assets/proyectos/techo-cocina-antes-de-reparar.webp" alt="Techo de cocina con pintura desconchada y zonas deterioradas" data-gallery-alt="reparacion-techos-alt-1" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="reparacion-techos-cap-1">Estado visible del techo con desprendimientos. No implica un diagnóstico del origen.</figcaption>
           </figure><figure class="work-photo">
-            <img src="/assets/proyectos/reparacion-techo-cocina-proceso.webp" alt="Trabajador aplicando masilla con llana en el techo de una cocina" data-gallery-alt="reparacion-techos-alt-2" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/reparacion-techo-cocina-proceso.webp"><img src="/assets/proyectos/reparacion-techo-cocina-proceso.webp" alt="Trabajador aplicando masilla con llana en el techo de una cocina" data-gallery-alt="reparacion-techos-alt-2" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="reparacion-techos-cap-2">Aplicación de material de reparación con llana.</figcaption>
           </figure>
         </div>
@@ -172,10 +179,10 @@
         </div>
         <div class="work-gallery" aria-label="Fotografías: Preparación de materiales y alisado de paredes">
           <figure class="work-photo">
-            <img src="/assets/proyectos/preparacion-mezcla-yeso.webp" alt="Preparación de pasta de reparación con mezclador eléctrico dentro de un cubo" data-gallery-alt="preparacion-superficies-alt-1" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/preparacion-mezcla-yeso.webp"><img src="/assets/proyectos/preparacion-mezcla-yeso.webp" alt="Preparación de pasta de reparación con mezclador eléctrico dentro de un cubo" data-gallery-alt="preparacion-superficies-alt-1" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="preparacion-superficies-cap-1">Preparación de la mezcla de trabajo.</figcaption>
           </figure><figure class="work-photo">
-            <img src="/assets/proyectos/alisado-pared-aplicacion.webp" alt="Detalle de manos alisando la superficie de una pared con masilla" data-gallery-alt="preparacion-superficies-alt-2" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/alisado-pared-aplicacion.webp"><img src="/assets/proyectos/alisado-pared-aplicacion.webp" alt="Detalle de manos alisando la superficie de una pared con masilla" data-gallery-alt="preparacion-superficies-alt-2" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="preparacion-superficies-cap-2">Detalle de aplicación y revisión de superficie.</figcaption>
           </figure>
         </div>
@@ -188,16 +195,16 @@
         </div>
         <div class="work-gallery" aria-label="Fotografías: Pintura y preparación en un hueco de escalera">
           <figure class="work-photo">
-            <img src="/assets/proyectos/escalera-alisado-en-proceso.webp" alt="Protección de una escalera y aplicación de masilla en el lateral" data-gallery-alt="pintura-escaleras-alt-1" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/escalera-alisado-en-proceso.webp"><img src="/assets/proyectos/escalera-alisado-en-proceso.webp" alt="Protección de una escalera y aplicación de masilla en el lateral" data-gallery-alt="pintura-escaleras-alt-1" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="pintura-escaleras-cap-1">Protección del pasamanos y aplicación de masilla.</figcaption>
           </figure><figure class="work-photo">
-            <img src="/assets/proyectos/pintura-escalera-rodillo.webp" alt="Trabajador pintando pared alta de una escalera con rodillo extensible" data-gallery-alt="pintura-escaleras-alt-2" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/pintura-escalera-rodillo.webp"><img src="/assets/proyectos/pintura-escalera-rodillo.webp" alt="Trabajador pintando pared alta de una escalera con rodillo extensible" data-gallery-alt="pintura-escaleras-alt-2" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="pintura-escaleras-cap-2">Aplicación de pintura en una pared alta.</figcaption>
           </figure><figure class="work-photo">
-            <img src="/assets/proyectos/escalera-acabado-final-vista-general.webp" alt="Escalera de madera con barandilla blanca y paredes pintadas" data-gallery-alt="pintura-escaleras-alt-3" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/escalera-acabado-final-vista-general.webp"><img src="/assets/proyectos/escalera-acabado-final-vista-general.webp" alt="Escalera de madera con barandilla blanca y paredes pintadas" data-gallery-alt="pintura-escaleras-alt-3" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="pintura-escaleras-cap-3">Vista general de la escalera y sus paramentos.</figcaption>
           </figure><figure class="work-photo">
-            <img src="/assets/proyectos/escalera-acabado-final-detalle.webp" alt="Detalle de escalera de madera con molduras blancas y barandilla" data-gallery-alt="pintura-escaleras-alt-4" width="1086" height="1448" loading="lazy" decoding="async">
+            <button data-gallery-item data-full-image="/assets/proyectos/escalera-acabado-final-detalle.webp"><img src="/assets/proyectos/escalera-acabado-final-detalle.webp" alt="Detalle de escalera de madera con molduras blancas y barandilla" data-gallery-alt="pintura-escaleras-alt-4" width="1086" height="1448" loading="lazy" decoding="async"></button>
             <figcaption data-gallery-key="pintura-escaleras-cap-4">Detalle de molduras y superficies pintadas.</figcaption>
           </figure>
         </div>
@@ -210,6 +217,7 @@
     </div>
   </div>
 </main>
+<dialog class="project-lightbox" aria-label="Fotografía del proyecto" data-aria-label-en="Expanded project photograph"><form method="dialog"><button class="lightbox-close" type="submit" aria-label="Cerrar fotografía" data-aria-label-en="Close photograph">×</button></form><img alt=""><div class="photo-controls"><button data-move="-1" aria-label="Anterior" data-aria-label-en="Previous">←</button><p aria-live="polite"></p><button data-move="1" aria-label="Siguiente" data-aria-label-en="Next">→</button></div></dialog>
 <footer class="end"><div class="wrap">
  <div><strong data-copy-en="Painting">Pintura</strong><a href="/pintura-malaga/" data-copy-en="Home painting">Pintura de viviendas</a>
 <a href="/pintura-airless-malaga/" data-copy-en="Airless painting">Pintura Airless</a>

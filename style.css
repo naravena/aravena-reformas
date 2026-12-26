@@ -344,7 +344,7 @@ body.page-home .project-tile::after { position: absolute; inset: 45% 0 0; backgr
 body.page-home .project-caption { position: absolute; z-index: 1; right: 17px; bottom: 16px; left: 17px; display: flex; flex-direction: column; gap: 4px; }
 body.page-home .project-caption span:first-child { font-size: 13px; font-weight: 700; }
 body.page-home .project-caption span:last-child { font-size: 11px; }
-body.page-home .project-lightbox {
+.project-lightbox {
   width: min(900px, calc(100% - 32px));
   max-width: none;
   max-height: calc(100% - 32px);
@@ -353,11 +353,11 @@ body.page-home .project-lightbox {
   background: #232725;
   color: #fff;
 }
-body.page-home .project-lightbox::backdrop { background: rgba(35,39,37,.84); }
-body.page-home .project-lightbox form { position: absolute; top: 9px; right: 9px; z-index: 1; }
-body.page-home .lightbox-close { width: 40px; height: 40px; border: 1px solid rgba(var(--home-white-rgb), .65); border-radius: 50%; background: var(--home-ink); color: var(--home-white); font-size: 25px; line-height: 1; cursor: pointer; }
-body.page-home .project-lightbox img { display: block; width: 100%; max-height: 75vh; object-fit: contain; }
-body.page-home .project-lightbox p { margin: 12px 4px 0; font-size: 13px; }
+.project-lightbox::backdrop { background: rgba(35,39,37,.84); }
+.project-lightbox form { position: absolute; top: 9px; right: 9px; z-index: 1; }
+.lightbox-close { width: 40px; height: 40px; border: 1px solid rgba(var(--home-white-rgb), .65); border-radius: 50%; background: var(--home-ink); color: var(--home-white); font-size: 25px; line-height: 1; cursor: pointer; }
+.project-lightbox img { display: block; width: 100%; max-height: 75vh; object-fit: contain; }
+.project-lightbox p { margin: 12px 4px 0; font-size: 13px; }
 body.page-home .pricing-preview { background: var(--home-white); }
 body.page-home .pricing-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(44px, 8vw, 110px); }
 body.page-home .pricing-copy h2 { max-width: 500px; }
@@ -628,3 +628,11 @@ body:not(.page-home) .service-price h2 {margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{--speed:0s}}
 
+.work-photo button {display:block;width:100%;padding:0;cursor:zoom-in}
+.work-photo button:focus-visible {outline-offset:-5px}
+.filters,.photo-controls {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filters button,.photo-controls button {padding:10px 14px;border:1px solid currentColor;border-radius:var(--radius);font-size:14px}
+.filters button[aria-pressed=true] {background:var(--home-blue);color:var(--home-white)}
+.photo-controls {flex-wrap:nowrap;justify-content:space-between;margin-top:8px}
+.project-lightbox .photo-controls p {margin:0;color:white}
+.project-lightbox img {touch-action:pan-y}
