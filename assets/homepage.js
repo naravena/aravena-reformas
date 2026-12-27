@@ -164,13 +164,11 @@
   });
   form.addEventListener('submit', event => event.preventDefault());
   const draft = form.querySelector('#draft');
-  const destination = whatsappLink.href.split('?')[0];
-  const syncMessage = () => {
-    whatsappLink.href = destination + '?text=' + encodeURIComponent(draft.value);
-  };
+  const { greeting, setMessage } = window.aravenaContact;
+  const syncMessage = () => setMessage(whatsappLink, draft.value);
   let edited = false;
   draft.addEventListener('input', () => { edited = true; syncMessage(); });
-  const renderQuoteSummary = (preserveDraft = false) => {
+  const renderQuoteSummary = () => {
     const service = form.querySelector('[name="service"]:checked');
     const label = en() ? service.dataset.labelEn : service.dataset.labelEs;
     const rate = Number(service.dataset.rate);
@@ -183,6 +181,7 @@
       basis() === 'unknown' ? t('Medidas por confirmar', 'Measurements pending')
         : (basis() === 'floor' ? t('Vivienda', 'Floor area') : t('Pared o techo', 'Wall or ceiling')) + ': ' + size + ' m²',
       copy[language()].condition[form.elements.condition.value],
+      form.querySelector('[name=furniture]:checked')?.dataset[en() ? 'labelEn' : 'labelEs'],
       form.elements.city.value.trim(),
       form.elements.rooms.value.trim(),
       form.elements.dates.value.trim()
@@ -190,9 +189,9 @@
     form.querySelector('[data-wizard-summary-title]').textContent = summary;
     form.querySelector('[data-wizard-estimate]').textContent = estimate || t('Valoración personalizada', 'Individual assessment');
     form.querySelector('.estimate-disclaimer').hidden = !priced;
-    const message = [t('Hola, ¿podéis valorar este trabajo?', 'Hello, could you quote for this work?'), summary,
+    const message = [greeting(language()) + t('me gustaría pedir presupuesto para este trabajo.', 'I’d like a quote for this work.'), summary,
       estimate && t('Orientación inicial: ', 'Starting estimate: ') + estimate].filter(Boolean).join('\n');
-    if (!preserveDraft || !edited) {
+    if (!edited) {
       draft.value = message;
       edited = false;
     }
@@ -227,6 +226,8 @@
 
   resetButton.addEventListener('click', () => {
     form.reset();
+    edited = false;
+    syncMessage();
     updateArea();
     clearErrors();
     showStep(1);
@@ -235,7 +236,7 @@
 
   document.addEventListener('aravena:language-changed', () => {
     updateArea();
-    if (currentStep === 'result') renderQuoteSummary(true);
+    if (currentStep === 'result') renderQuoteSummary();
     else showStep(currentStep, { focus: false });
     updateGallery();
     if (lightbox?.open) lightbox.setAttribute('aria-label', copy[language()].lightbox);

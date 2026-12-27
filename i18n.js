@@ -248,7 +248,7 @@
         p5: '<strong>Ubicación de actividad:</strong> Málaga, España',
         p6: '<strong>Correo electrónico:</strong> <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>',
         p7: '<strong>Teléfono:</strong> <a href="tel:+34613112148">+34 613 112 148</a>',
-        p8: 'La web no incorpora un formulario de contacto propio. El asistente prepara una estimación en el navegador. Al abrir WhatsApp se comparte con ese servicio el borrador preparado, que solo se envía como mensaje si la persona lo confirma.',
+        p8: 'La web no incorpora un formulario de contacto propio. El asistente prepara una estimación en el navegador. Al abrir WhatsApp se comparte con ese servicio el borrador preparado, que solo se envía como mensaje si la persona lo confirma. Si llegas desde un anuncio reconocido de ChatGPT, los parámetros de campaña se conservan en los enlaces internos y el borrador editable menciona el anuncio. No guardamos esa procedencia en cookies ni en el almacenamiento del navegador.',
         p9: 'Cuando una persona nos contacta voluntariamente, podemos tratar los datos que facilite, como nombre, teléfono, correo electrónico y la información necesaria para atender su consulta o preparar un presupuesto.',
         p10: 'Los datos se utilizan para atender consultas, valorar solicitudes de presupuesto, comunicarnos con potenciales clientes y, cuando corresponda, gestionar la relación comercial y la prestación de los servicios contratados.',
         p11: 'La base jurídica dependerá del contexto del contacto: el consentimiento cuando la persona solicita voluntariamente información o contacto, la aplicación de medidas precontractuales cuando sea necesario preparar un presupuesto o responder a una solicitud, y el cumplimiento de obligaciones legales cuando corresponda.',
@@ -503,7 +503,7 @@
         p5: '<strong>Business location:</strong> Málaga, Spain',
         p6: '<strong>Email:</strong> <a href="mailto:info@aravenareformas.es">info@aravenareformas.es</a>',
         p7: '<strong>Phone:</strong> <a href="tel:+34613112148">+34 613 112 148</a>',
-        p8: 'The website does not have its own contact-submission form. The estimate guide works in the browser. Opening WhatsApp shares the prepared draft with that service; it is sent as a message only if the user confirms it.',
+        p8: 'The website does not have its own contact-submission form. The estimate guide works in the browser. Opening WhatsApp shares the prepared draft with that service; it is sent as a message only if the user confirms it. If you arrive from a recognised ChatGPT ad, internal links retain campaign parameters and the editable draft mentions the ad. We do not save this source in cookies or browser storage.',
         p9: 'When someone contacts us voluntarily, we may process the information they provide, such as their name, phone number, email address and information needed to answer their enquiry or prepare a quote.',
         p10: 'Data is used to answer enquiries, assess quote requests, communicate with potential customers and, where applicable, manage the commercial relationship and provide contracted services.',
         p11: 'The legal basis depends on the context of the contact: consent when someone voluntarily requests information or contact, pre-contractual measures when needed to prepare a quote or respond to a request, and compliance with legal obligations when applicable.',
@@ -1442,17 +1442,60 @@
     });
   };
 
-  const updateWhatsAppLinks = (lang) => {
-    const topic = document.body.dataset[lang === 'en' ? 'topicEn' : 'topicEs'];
-    const text = !topic ? T[lang].common.quoteWhatsApp : lang === 'en'
-      ? 'Hello, could I get a quote for ' + topic.toLowerCase() + ' in Málaga?'
-      : 'Hola, me gustaría solicitar presupuesto para ' + topic.toLowerCase() + ' en Málaga.';
-    document.querySelectorAll('a[href*="wa.me/"]:not([data-quote-message])').forEach((link) => {
+  const readCampaign = () => {
+    const allowed = {
+      utm_source: ['chatgpt'],
+      utm_medium: ['paid'],
+      utm_campaign: ['enero_2027'],
+      utm_content: ['general', 'pintura_confianza', 'pintura_precio', 'alisado_gotele']
+    };
+    const accepted = new URLSearchParams();
+    for (const [key, raw] of new URLSearchParams(location.search)) {
+      const name = key.toLowerCase();
+      if (!name.startsWith('utm_')) continue;
+      const value = raw.trim().toLowerCase();
+      if (accepted.has(name) || !allowed[name]?.includes(value)) return null;
+      accepted.set(name, value);
+    }
+    return accepted.size === Object.keys(allowed).length ? accepted : null;
+  };
+  const campaign = readCampaign();
+  const propagateCampaign = () => {
+    if (!campaign) return;
+    for (const link of document.querySelectorAll('a[href^="/"]')) {
       const url = new URL(link.href);
-      url.searchParams.set('text', text);
-      link.href = url.toString();
+      if (url.origin !== location.origin || url.search || url.pathname.startsWith('/qr/')) continue;
+      if (!url.pathname.endsWith('/') && url.pathname !== '/privacidad.html') continue;
+      link.setAttribute('href', url.pathname + '?' + campaign + url.hash);
+    }
+  };
+
+  const greeting = lang => lang === 'en'
+    ? (campaign ? 'Hello, I saw your ad on ChatGPT and ' : 'Hello, ')
+    : (campaign ? 'Hola, he visto vuestro anuncio en ChatGPT y ' : 'Hola, ');
+  const setMessage = (link, text) => {
+    const url = new URL(link.href);
+    url.search = '';
+    if (text) url.searchParams.set('text', text);
+    link.href = url.href;
+    link.referrerPolicy = 'no-referrer';
+  };
+  const updateWhatsAppLinks = (lang) => {
+    const english = lang === 'en';
+    const topic = document.body.dataset[english ? 'topicEn' : 'topicEs'];
+    const requests = {
+      '/pintura-malaga/': ['quiero presupuesto para pintar mi vivienda en Málaga.', 'I’d like a quote for painting my home in Málaga.'],
+      '/alisado-paredes-malaga/': ['quiero quitar el gotelé y alisar las paredes de mi vivienda.', 'I’d like to remove the textured finish (gotelé) and smooth my walls.'],
+      '/cuanto-cuesta-pintar-piso-malaga/': ['quería consultar la pintura blanca desde 9 €/m² + IVA.', 'I’d like to ask about white paintwork from €9/m² + VAT.']
+    };
+    const request = requests[location.pathname]?.[Number(english)] || (english
+      ? 'I’d like a quote' + (topic ? ' for ' + topic.toLowerCase() : '') + ' in Málaga.'
+      : 'me gustaría solicitar presupuesto' + (topic ? ' para ' + topic.toLowerCase() : '') + ' en Málaga.');
+    document.querySelectorAll('a[href^="https://wa.me/"]:not([data-quote-message])').forEach(link => {
+      setMessage(link, greeting(lang) + request);
     });
   };
+  window.aravenaContact = { greeting, setMessage };
 
   const applyCommon = (lang) => {
     const t = T[lang].common;
@@ -1626,7 +1669,6 @@
       '<strong>' + t.quoteBoxLocation + '</strong><br>' +
       T[lang].common.malagaSpain;
 
-    updateWhatsAppLinks(lang);
   };
 
   const applyProjects = (lang) => {
@@ -1701,6 +1743,7 @@
     applyNewPage(lang);
     applyInlineCopy(lang);
     updateWhatsAppLinks(lang);
+    propagateCampaign();
     document.dispatchEvent(new CustomEvent('aravena:language-changed', { detail: { language: lang } }));
   };
 
