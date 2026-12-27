@@ -22,7 +22,7 @@ module.exports = defineConfig({
     { name: 'mobile-chromium', use: { browserName: 'chromium', viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } }
   ],
   webServer: process.env.BASE_URL ? undefined : {
-    command: 'python3 -m http.server 4173 --bind 127.0.0.1',
+    command: 'bun run build && bun run preview',
     url: baseURL,
     reuseExistingServer: !isCI,
     timeout: 15000

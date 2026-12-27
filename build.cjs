@@ -111,7 +111,8 @@ const pages = [
 ];
 for (const path of pages) {
   const file = '.' + path + (path.endsWith('/') ? 'index.html' : '');
-  let html = fs.readFileSync(file, 'utf8');
+  const original = fs.readFileSync(file, 'utf8');
+  let html = original;
   const service = services.find(([key]) => pathFor(key) === path);
   const link = ([href, es, en, id]) =>
     `<a href="${href}" data-copy-en="${en}"${id ? ' data-nav="' + id + '"' : ''}${path === href ? ' aria-current="page"' : ''}>${es}</a>`;
@@ -246,5 +247,7 @@ for (const path of pages) {
     .replace(/wa\.me\/\d+/g, 'wa.me/' + phone)
     .replace(/tel:\+\d+/g, 'tel:+' + phone)
     .replace(/mailto:[^"]+/g, 'mailto:' + email);
-  fs.writeFileSync(file, html);
+  if (html !== original) fs.writeFileSync(file, html);
 }
+
+module.exports = pages;

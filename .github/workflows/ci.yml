@@ -21,12 +21,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
       - name: Install dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile
+      - name: Build and verify static release
+        run: bun run release
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: bunx --no-install playwright install --with-deps chromium
       - name: Run static checks and browser tests
-        run: npm test
+        run: bun run test
       - name: Upload Playwright report and diagnostics
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

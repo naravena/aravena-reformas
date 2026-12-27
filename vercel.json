@@ -1,0 +1,5 @@
+{
+  "installCommand": "bun install --frozen-lockfile --production",
+  "buildCommand": "bun run build",
+  "outputDirectory": "dist"
+}

@@ -1,0 +1,9 @@
+[package]
+name = "aravena-release"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "verify-site"
+path = "tools/verify.rs"

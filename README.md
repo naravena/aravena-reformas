@@ -2,18 +2,21 @@
 
 ## Desarrollo local
 
-Desde la raíz, con Node.js 22, Git y Python 3:
+Desde la raíz, con Bun 1.4.5, Git, Rust estable con Cargo y Node.js 22 para Playwright:
 
 ```sh
-npm ci
-npx playwright install chromium
-npm run build
-python3 -m http.server 4173 --bind 127.0.0.1
+bun install --frozen-lockfile
+bunx --no-install playwright install chromium
+bun run release
+bun run preview
 ```
 
-Abrir http://localhost:4173. En Windows se puede usar python en lugar de python3.
-En otra terminal, ejecutar por separado: `npm test`, `npm run scan` y `npm run matrix`.
-La primera orden arranca su propio servidor si no hay uno activo; las dos últimas necesitan el servidor en el puerto indicado. Las capturas, matrices TSV y registros locales de qa/ no se publican ni se versionan.
+Abrir http://localhost:4173. Tras editar, ejecutar `bun run build` y recargar; reiniciar la vista previa si cambia el inventario de rutas.
+
+- `bun run test`: estáticas y Playwright. Solo navegador: `bun run test:e2e`; filtrar con `bun run test:e2e --grep ADS-02`. Bun lanza el Playwright local mediante bunx, respetando su runtime Node. Sin servidor activo, Playwright compila y arranca la vista previa.
+- `bun run scan` y `bun run matrix`: requieren la vista previa en 4173. Evidencias locales ignoradas en qa/.
+- `bun run release`: genera dist/ con [Bun](./tools/build.mjs) y ejecuta el [verificador Rust](./tools/verify.rs) sin crates externos. Compara los archivos con sus originales y comprueba el inventario público de Git. Añadir a Git los nuevos recursos antes de verificar. No despliega.
+- [Vercel](./vercel.json) solo genera y sirve dist/ sin dependencias de desarrollo ni compilación Rust. La comprobación Rust se ejecuta en CI y localmente. No publicar la raíz del proyecto.
 
 ## Edición
 

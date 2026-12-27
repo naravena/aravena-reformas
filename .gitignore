@@ -85,3 +85,5 @@ fabric.properties
 
 # Capturas y matrices locales de QA
 /qa/
+/dist/
+/target/

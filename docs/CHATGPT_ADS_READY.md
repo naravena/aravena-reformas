@@ -53,19 +53,19 @@ Montserrat local WOFF2 con subconjunto latino y swap, WebP de 480 y 768 px con o
 
 ## Producción y decisión
 
-Vercel identificado por cabeceras públicas. No hay vercel.json; [.htaccess](../.htaccess) es para Apache, no demuestra el comportamiento de Vercel. No se ha cambiado el alojamiento. La URL de pintura sin barra también respondió 200; usar siempre la variante canónica con barra. Ruta inexistente: 404. Las 16 combinaciones de las cuatro rutas con HTTP/HTTPS y con/sin www terminaron en HTTPS www con 200 y las cuatro UTM intactas (0–2 saltos). Smoke general publicado correcto. La versión pública no incluye la barra esperada en ninguno de los cuatro destinos; esto no implica ausencia de otros enlaces de contacto.
+Vercel identificado por cabeceras públicas. La configuración local [vercel.json](../vercel.json) prepara dist/ y aún no se ha desplegado; [.htaccess](../.htaccess) es para Apache, no demuestra el comportamiento de Vercel. No se ha cambiado el alojamiento. La URL de pintura sin barra también respondió 200; usar siempre la variante canónica con barra. Ruta inexistente: 404. Las 16 combinaciones de las cuatro rutas con HTTP/HTTPS y con/sin www terminaron en HTTPS www con 200 y las cuatro UTM intactas (0–2 saltos). Smoke general publicado correcto. La versión pública no incluye la barra esperada en ninguno de los cuatro destinos; esto no implica ausencia de otros enlaces de contacto.
 
-Desde la raíz, PowerShell, Node 22 y servidor local activo para la primera prueba:
+Desde la raíz, PowerShell, Bun 1.4.5, Node 22 y servidor local activo para la primera prueba:
 
 ```powershell
-npm ci
-npx playwright install chromium
+bun install --frozen-lockfile
+bunx --no-install playwright install chromium
 $env:BASE_URL = 'http://localhost:4173'
-npm run test:ads
+bun run test:ads
 Remove-Item Env:BASE_URL
 # Después del despliegue autorizado, sin BASE_URL:
-npm run test:production
-npm run test:ads
+bun run test:production
+bun run test:ads
 ```
 
 [Smoke de campaña](../tests/ads-smoke.mjs): solo lectura; código de salida distinto de cero ante errores en redirecciones, HTTP, canonical, número, mensaje o propagación. No pulsa enviar.
