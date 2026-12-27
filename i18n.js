@@ -1475,8 +1475,7 @@
     : (campaign ? 'Hola, he visto vuestro anuncio en ChatGPT y ' : 'Hola, ');
   const setMessage = (link, text) => {
     const url = new URL(link.href);
-    url.search = '';
-    if (text) url.searchParams.set('text', text);
+    url.search = text ? '?text=' + encodeURIComponent(text) : '';
     link.href = url.href;
     link.referrerPolicy = 'no-referrer';
   };

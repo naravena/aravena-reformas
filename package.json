@@ -10,7 +10,8 @@
     "test:production": "node tests/production-smoke.mjs",
     "build": "node build.cjs",
     "scan": "node tests/scan.cjs despues",
-    "matrix": "node tests/matrix.cjs"
+    "matrix": "node tests/matrix.cjs",
+    "test:ads": "node tests/ads-smoke.mjs"
   },
   "keywords": [],
   "author": "",

@@ -56,9 +56,16 @@ test('ADS-09 ADS-12 editable quote, back and reset', async ({page}) => {
   await next.click();
   await next.click();
   await page.fill('#quoteCity','Málaga & Co + ²');
+  await page.check('[name=furniture][value=furnished]');
+  await page.check('[name=condition][value=repair]');
+  await page.fill('[name=dates]', 'Enero');
   await next.click();
   const link = '[data-quote-message]';
-  expect(await message(page,link)).toMatch(/ChatGPT[^]*Málaga & Co \+ ²/);
+  expect(await message(page,link)).toMatch(/ChatGPT[^]*reparación\nAmueblada\nMálaga & Co \+ ²\nEnero/);
+  await page.click('[data-wizard-back]');
+  await page.check('[name=furniture][value=empty]');
+  await next.click();
+  expect(await message(page,link)).toContain('Vacía');
   const custom = 'Mi texto\n€ + IVA & % #';
   await page.fill('#draft',custom);
   await page.click('[data-language=en]');
@@ -67,6 +74,7 @@ test('ADS-09 ADS-12 editable quote, back and reset', async ({page}) => {
   expect(await message(page,link)).toBe(custom);
   await page.click('[data-wizard-reset]');
   await expect(page.locator('#draft')).toHaveValue('');
+  await expect(page.locator('[name=furniture]:checked')).toHaveCount(0);
   expect(await page.locator(link).getAttribute('href')).not.toContain('texto');
 });
 
