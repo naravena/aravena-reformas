@@ -1,7 +1,7 @@
 /* --- Montserrat local --- */
 @font-face {
   font-family: "Montserrat";
-  src: url("/assets/fonts/Montserrat-Regular.ttf") format("truetype");
+  src: url("/assets/fonts/Montserrat-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -9,7 +9,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/assets/fonts/Montserrat-Medium.ttf") format("truetype");
+  src: url("/assets/fonts/Montserrat-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -17,7 +17,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/assets/fonts/Montserrat-SemiBold.ttf") format("truetype");
+  src: url("/assets/fonts/Montserrat-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -25,7 +25,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/assets/fonts/Montserrat-Bold.ttf") format("truetype");
+  src: url("/assets/fonts/Montserrat-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -33,7 +33,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+  src: url("/assets/fonts/Montserrat-ExtraBold.woff2") format("woff2");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -654,4 +654,11 @@ body:not(.page-home) main .related .estimate {color:var(--home-white);margin-lef
 @media(max-width:720px){
  .related {flex-direction:column;align-items:start}
  body:not(.page-home) main .related .estimate {margin-left:0}
+}
+
+.reading .price-intro + .btn {margin-bottom: 1.25rem}
+body.page-home .wizard-step fieldset + fieldset {margin-top: 20px}
+@media (max-width: 800px) {
+  body.page-home .city-label input {font-size: 16px}
+  .quote-wizard :is(input, textarea, button) {scroll-margin-bottom: 90px}
 }

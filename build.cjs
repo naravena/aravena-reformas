@@ -215,6 +215,15 @@ for (const path of pages) {
     );
   // Rate rows follow the same published order as the five priced wizard choices.
   const amounts = Object.values(rates);
+  // Keep the opening offer and the price-guide WhatsApp draft in sync.
+  if ([price, pathFor('pintura'), pathFor('alisado-paredes')].includes(path)) {
+    const rate = path === pathFor('alisado-paredes') ? rates.gotelé : rates.white;
+    html = html.replace(/<p class="(?:price-intro|lead)" data-copy-en="[^"]+">[^<]+<\/p>/,
+      intro => intro.replace(/€\d+\/m²/, '€' + rate + '/m²')
+        .replace(/\d+ €\/m²/, rate + ' €/m²'));
+    if (path === price) html = html.replace(/<body class="page-service"(?: data-white-rate="\d+")?/,
+      '<body class="page-service" data-white-rate="' + rate + '"');
+  }
   let row = 0;
   html = html.replace(
     /(<div class="price-row">.*?<strong>)\d+/g,

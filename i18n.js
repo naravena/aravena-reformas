@@ -1483,10 +1483,11 @@
   const updateWhatsAppLinks = (lang) => {
     const english = lang === 'en';
     const topic = document.body.dataset[english ? 'topicEn' : 'topicEs'];
+    const rate = document.body.dataset.whiteRate;
     const requests = {
       '/pintura-malaga/': ['quiero presupuesto para pintar mi vivienda en Málaga.', 'I’d like a quote for painting my home in Málaga.'],
       '/alisado-paredes-malaga/': ['quiero quitar el gotelé y alisar las paredes de mi vivienda.', 'I’d like to remove the textured finish (gotelé) and smooth my walls.'],
-      '/cuanto-cuesta-pintar-piso-malaga/': ['quería consultar la pintura blanca desde 9 €/m² + IVA.', 'I’d like to ask about white paintwork from €9/m² + VAT.']
+      '/cuanto-cuesta-pintar-piso-malaga/': ['quería consultar la pintura blanca desde ' + rate + ' €/m² + IVA.', 'I’d like to ask about white paintwork from €' + rate + '/m² + VAT.']
     };
     const request = requests[location.pathname]?.[Number(english)] || (english
       ? 'I’d like a quote' + (topic ? ' for ' + topic.toLowerCase() : '') + ' in Málaga.'
